@@ -9,9 +9,13 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "chromatic": "npx chromatic --project-token=chpt_75b1b600bd421c0"
   },
   "dependencies": {
+    "@chakra-ui/react": "^3.34.0",
+    "@fluentui/web-components": "^2.6.1",
+    "@react-three/drei": "^10.7.7",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },

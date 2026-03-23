@@ -2,6 +2,11 @@ import type { Preview } from '@storybook/react-vite'
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: ['Components', 'Foundation', 'Example'],
+      },
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,
