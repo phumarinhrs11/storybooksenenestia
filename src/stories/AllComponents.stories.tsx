@@ -103,15 +103,44 @@ export const Catalog: Story = {
           </div>
         </a>
 
-        <div style={{ ...cardBaseStyle, opacity: 0.72 }}>
+        <a
+          href="/?path=/docs/foundation-typography--docs"
+          style={{ ...cardBaseStyle, borderColor: '#eadf9f' }}
+          title="Open Typography"
+        >
+          <div
+            style={{
+              height: 40,
+              borderRadius: 8,
+              background:
+                'linear-gradient(90deg, #fff76b 0%, #ffe86a 20%, #ffd24d 45%, #ffb84a 70%, #fb7b2d 100%)',
+            }}
+          />
           <div style={{ fontWeight: 700, fontSize: 18 }}>Typography</div>
-          <div style={{ fontSize: 13, color: '#6a6e83' }}>Coming soon</div>
-        </div>
+          <div style={{ fontSize: 13, color: '#6a6e83' }}>
+            Type scale reference with real Figma metrics.
+          </div>
+        </a>
 
-        <div style={{ ...cardBaseStyle, opacity: 0.72 }}>
-          <div style={{ fontWeight: 700, fontSize: 18 }}>Spacing</div>
-          <div style={{ fontSize: 13, color: '#6a6e83' }}>Coming soon</div>
-        </div>
+        <a
+          href="/?path=/docs/forms-and-input-input-field--docs"
+          style={{ ...cardBaseStyle, borderColor: '#e9e3c2', textDecoration: 'none' }}
+          title="Open Input Field"
+        >
+          <div
+            style={{
+              height: 40,
+              borderRadius: 8,
+              background:
+                'linear-gradient(90deg, #ffffff 0%, #fff7d6 25%, #ffe27a 50%, #ffc94a 75%, #ffae2e 100%)',
+              border: '1px solid #f4e58b',
+            }}
+          />
+          <div style={{ fontWeight: 700, fontSize: 18 }}>Input field</div>
+          <div style={{ fontSize: 13, color: '#6a6e83' }}>
+            Text input with states, label, helper/error, and prefix/suffix.
+          </div>
+        </a>
       </div>
     </div>
   ),

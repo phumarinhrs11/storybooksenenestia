@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Description, Stories, Title } from '@storybook/addon-docs/blocks';
 
 import { FoundationColor } from './FoundationColor';
 
@@ -12,6 +13,87 @@ const meta = {
         component:
           'OE Theme is the foundation color scale for OE brand surfaces and interface accents. Use lighter steps for backgrounds and containers, and use deeper steps for emphasis and high-contrast UI moments.',
       },
+      page: () => (
+        <>
+          <Title />
+          <Description />
+          <div
+            style={{
+              width: '100%',
+              border: '1px solid #ebecef',
+              borderRadius: 12,
+              overflow: 'hidden',
+              background: '#ffffff',
+              margin: '16px 0 24px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '12px 16px',
+                borderBottom: '1px solid #ebecef',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ fontSize: 30, fontWeight: 700, lineHeight: '38px' }}>OE Theme</div>
+                <div
+                  style={{
+                    fontSize: 18,
+                    lineHeight: '28px',
+                    padding: '2px 10px',
+                    borderRadius: 8,
+                    background: '#e5eaf1',
+                    color: '#3a5274',
+                    fontWeight: 600,
+                  }}
+                >
+                  Brand
+                </div>
+              </div>
+              <div style={{ color: '#6a6e83', fontSize: 16, lineHeight: '24px' }}>100-1400 • 14 steps</div>
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${oeThemeScale.length}, minmax(0, 1fr))`,
+                width: '100%',
+                minHeight: 92,
+              }}
+            >
+              {oeThemeScale.map((item) => (
+                <div
+                  key={item.step}
+                  style={{ background: item.value, minHeight: 92, position: 'relative' }}
+                  title={`OE Theme.${item.step}`}
+                >
+                  {item.isMainColor ? (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: 6,
+                        right: 6,
+                        fontSize: 11,
+                        lineHeight: '16px',
+                        padding: '2px 6px',
+                        borderRadius: 999,
+                        border: '1px solid rgba(255, 255, 255, 0.5)',
+                        background: 'rgba(252, 243, 196, 0.95)',
+                        color: '#2b3e59',
+                        fontWeight: 700,
+                      }}
+                    >
+                      Main Color
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+          <Stories title="List of color code" />
+        </>
+      ),
     },
   },
   tags: ['autodocs'],
@@ -24,20 +106,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const oeThemeScale = [
-  { step: 100, value: '#F7F8FA', note: 'Background with Dark Color Text' },
-  { step: 200, value: '#EFF2F6', note: 'Background with Dark Color Text' },
-  { step: 300, value: '#E5EAF1', note: 'Border' },
-  { step: 400, value: '#D7DFEA', note: 'Border' },
-  { step: 500, value: '#C6D2E3', note: '1.53:1' },
-  { step: 600, value: '#B3C4DC', note: '1.77:1' },
-  { step: 700, value: '#9CB3D2', note: '2.14:1' },
-  { step: 800, value: '#86A2C9', note: '2.62:1' },
-  { step: 900, value: '#6E90BF', note: '3.3:1' },
-  { step: 1000, value: '#5273A1', note: 'Main Color', isMainColor: true },
-  { step: 1100, value: '#496791', note: '5.75:1' },
-  { step: 1200, value: '#3A5274', note: '7.94:1' },
-  { step: 1300, value: '#2B3E59', note: '10.87:1' },
-  { step: 1400, value: '#1A283C', note: '14.83:1' },
+  { step: 100, value: '#F7F8FA', note: 'Background with Dark Color Text', opacityInfo: '100%' },
+  { step: 200, value: '#EFF2F6', note: 'Background with Dark Color Text', opacityInfo: '100%' },
+  { step: 300, value: '#E5EAF1', note: 'Border', opacityInfo: '100%' },
+  { step: 400, value: '#D7DFEA', note: 'Border', opacityInfo: '100%' },
+  { step: 500, value: '#C6D2E3', note: '1.53:1', opacityInfo: '100%' },
+  { step: 600, value: '#B3C4DC', note: '1.77:1', opacityInfo: '100%' },
+  { step: 700, value: '#9CB3D2', note: '2.14:1', opacityInfo: '100%' },
+  { step: 800, value: '#86A2C9', note: '2.62:1', opacityInfo: '100%' },
+  { step: 900, value: '#6E90BF', note: '3.3:1', opacityInfo: '100%' },
+  { step: 1000, value: '#5273A1', note: 'Main Color', opacityInfo: '100%', isMainColor: true },
+  { step: 1100, value: '#496791', note: '5.75:1', opacityInfo: '100%' },
+  { step: 1200, value: '#3A5274', note: '7.94:1', opacityInfo: '100%' },
+  { step: 1300, value: '#2B3E59', note: '10.87:1', opacityInfo: '100%' },
+  { step: 1400, value: '#1A283C', note: '14.83:1', opacityInfo: '100%' },
 ] as const;
 
 const buildColorStory = (step: number): Story => {
@@ -47,11 +129,11 @@ const buildColorStory = (step: number): Story => {
   }
 
   return {
-    name: `${step}`,
+    name: `OE Theme.${item.step}`,
     parameters: {
       docs: {
         description: {
-          story: item.isMainColor ? 'This is the main color' : item.note,
+          story: `${item.isMainColor ? 'This is the main color. ' : ''}${item.note} | Opacity usage: ${item.opacityInfo}`,
         },
       },
     },
@@ -60,28 +142,10 @@ const buildColorStory = (step: number): Story => {
       value: item.value,
       contrast: 'Lc 00 / Lc 00',
       note: item.note,
+      opacityInfo: item.opacityInfo,
       isMainColor: item.isMainColor,
     },
   };
-};
-
-export const Scale: Story = {
-  render: () => (
-    <div style={{ padding: 16, overflowX: 'auto' }}>
-      <div style={{ display: 'flex', gap: 16, width: 'max-content' }}>
-        {oeThemeScale.map((item) => (
-          <FoundationColor
-            key={item.step}
-            name={`Foundation.OE Theme.${item.step}`}
-            value={item.value}
-            contrast="Lc 00 / Lc 00"
-            note={item.note}
-            isMainColor={item.isMainColor}
-          />
-        ))}
-      </div>
-    </div>
-  ),
 };
 
 export const OE100 = buildColorStory(100);

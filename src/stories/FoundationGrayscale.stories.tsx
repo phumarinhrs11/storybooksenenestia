@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Description, Stories, Title } from '@storybook/addon-docs/blocks';
 
 import { FoundationColor } from './FoundationColor';
 
@@ -12,6 +13,63 @@ const meta = {
         component:
           'Grayscale is the neutral foundation scale used for backgrounds, borders, and text hierarchy. Use lighter values for surfaces and deeper values for readable text and high-emphasis neutral UI.',
       },
+      page: () => (
+        <>
+          <Title />
+          <Description />
+          <div
+            style={{
+              width: '100%',
+              border: '1px solid #ebecef',
+              borderRadius: 12,
+              overflow: 'hidden',
+              background: '#ffffff',
+              margin: '16px 0 24px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '12px 16px',
+                borderBottom: '1px solid #ebecef',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ fontSize: 30, fontWeight: 700, lineHeight: '38px' }}>Grayscale</div>
+                <div
+                  style={{
+                    fontSize: 18,
+                    lineHeight: '28px',
+                    padding: '2px 10px',
+                    borderRadius: 8,
+                    background: '#f3f4f6',
+                    color: '#3f414e',
+                    fontWeight: 600,
+                  }}
+                >
+                  Neutral
+                </div>
+              </div>
+              <div style={{ color: '#6a6e83', fontSize: 16, lineHeight: '24px' }}>50-1400 • 16 steps</div>
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${grayscaleScale.length}, minmax(0, 1fr))`,
+                width: '100%',
+                minHeight: 92,
+              }}
+            >
+              {grayscaleScale.map((item) => (
+                <div key={item.step} style={{ background: item.value, minHeight: 92 }} title={`Grayscale.${item.step}`} />
+              ))}
+            </div>
+          </div>
+          <Stories title="List of color code" />
+        </>
+      ),
     },
   },
   tags: ['autodocs'],
@@ -49,7 +107,7 @@ const buildColorStory = (step: number): Story => {
   }
 
   return {
-    name: `${step}`,
+    name: `Grayscale.${item.step}`,
     parameters: {
       docs: {
         description: {
@@ -64,24 +122,6 @@ const buildColorStory = (step: number): Story => {
       note: item.note,
     },
   };
-};
-
-export const Scale: Story = {
-  render: () => (
-    <div style={{ padding: 16, overflowX: 'auto' }}>
-      <div style={{ display: 'flex', gap: 16, width: 'max-content' }}>
-        {grayscaleScale.map((item) => (
-          <FoundationColor
-            key={item.step}
-            name={`Foundation.Grayscale.${item.step}`}
-            value={item.value}
-            contrast="Lc 00 / Lc 00"
-            note={item.note}
-          />
-        ))}
-      </div>
-    </div>
-  ),
 };
 
 export const G50 = buildColorStory(50);

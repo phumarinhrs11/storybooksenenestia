@@ -3,6 +3,7 @@ export interface FoundationColorProps {
   value: string;
   contrast: string;
   note: string;
+  opacityInfo?: string;
   isMainColor?: boolean;
 }
 
@@ -19,8 +20,12 @@ export const FoundationColor = ({
   value,
   contrast,
   note,
+  opacityInfo,
   isMainColor = false,
 }: FoundationColorProps) => {
+  const parsedOpacityPercent = opacityInfo ? Number.parseFloat(opacityInfo) : 100;
+  const showChecker = Number.isFinite(parsedOpacityPercent) && parsedOpacityPercent !== 100;
+
   return (
     <div
       style={{
@@ -35,14 +40,14 @@ export const FoundationColor = ({
       }}
     >
       <div style={{ position: 'relative', height: 101, background: value }}>
-        <div style={{ ...checkerPattern, position: 'absolute', inset: 0 }} />
+        {showChecker ? <div style={{ ...checkerPattern, position: 'absolute', inset: 0 }} /> : null}
       </div>
       <div style={{ padding: 12, display: 'grid', gap: 4 }}>
         <div style={{ fontSize: 16, lineHeight: '24px', fontWeight: 700 }}>{name}</div>
         <div style={{ fontSize: 16, lineHeight: '24px', fontWeight: 500 }}>{value.toLowerCase()}</div>
         <div style={{ fontSize: 14, lineHeight: '22px', color: '#6a6e83' }}>
-          <div>APCA (Dark/Light): {contrast}</div>
-          <div>{note}</div>
+          {isMainColor ? <div>{note}</div> : null}
+          {opacityInfo ? <div>Opacity usage: {opacityInfo}</div> : null}
         </div>
       </div>
       {isMainColor ? (

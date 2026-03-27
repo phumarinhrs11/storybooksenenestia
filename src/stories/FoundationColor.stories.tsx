@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Description, Stories, Title } from '@storybook/addon-docs/blocks';
 
 import { FoundationColor } from './FoundationColor';
 
@@ -12,6 +13,67 @@ const meta = {
         component:
           'Senestia CI is the core foundation color scale for Senestia branding. Use this palette to build consistent UI surfaces, borders, and emphasis across product experiences. The lighter steps are suitable for backgrounds and subtle containers, while deeper steps provide stronger contrast for accents and brand-forward moments.',
       },
+      page: () => (
+        <>
+          <Title />
+          <Description />
+          <div
+            style={{
+              width: '100%',
+              border: '1px solid #ebecef',
+              borderRadius: 12,
+              overflow: 'hidden',
+              background: '#ffffff',
+              margin: '16px 0 24px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '12px 16px',
+                borderBottom: '1px solid #ebecef',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ fontSize: 30, fontWeight: 700, lineHeight: '38px' }}>Senestia CI</div>
+                <div
+                  style={{
+                    fontSize: 18,
+                    lineHeight: '28px',
+                    padding: '2px 10px',
+                    borderRadius: 8,
+                    background: '#f5f4fb',
+                    color: '#6c23c8',
+                    fontWeight: 600,
+                  }}
+                >
+                  Brand
+                </div>
+              </div>
+              <div style={{ color: '#6a6e83', fontSize: 16, lineHeight: '24px' }}>100-1400 • 14 steps</div>
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${senestiaCiScale.length}, minmax(0, 1fr))`,
+                width: '100%',
+                minHeight: 92,
+              }}
+            >
+              {senestiaCiScale.map((item) => (
+                <div
+                  key={item.step}
+                  style={{ background: item.value, minHeight: 92 }}
+                  title={`Senestia CI.${item.step}`}
+                />
+              ))}
+            </div>
+          </div>
+          <Stories title="List of color code" />
+        </>
+      ),
     },
   },
   tags: ['autodocs'],
@@ -23,7 +85,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const senestiaCiScale = [
+const senestiaCiScale: ReadonlyArray<{
+  step: number;
+  value: string;
+  note: string;
+  isMainColor?: boolean;
+}> = [
   { step: 100, value: '#F5F4FB', note: 'Background with Dark Color Text' },
   { step: 200, value: '#E4DFF8', note: 'Border' },
   { step: 300, value: '#D4C9F6', note: 'Border' },
@@ -38,7 +105,7 @@ const senestiaCiScale = [
   { step: 1200, value: '#49158C', note: '11.86:1' },
   { step: 1300, value: '#390F6F', note: '14.29:1' },
   { step: 1400, value: '#290953', note: '16.68:1' },
-] as const;
+];
 
 const buildColorStory = (step: number): Story => {
   const item = senestiaCiScale.find((entry) => entry.step === step);
@@ -47,7 +114,7 @@ const buildColorStory = (step: number): Story => {
   }
 
   return {
-    name: `${step}`,
+    name: `Senestia CI.${item.step}`,
     parameters: {
       docs: {
         description: {
@@ -63,25 +130,6 @@ const buildColorStory = (step: number): Story => {
       isMainColor: item.isMainColor,
     },
   };
-};
-
-export const Scale: Story = {
-  render: () => (
-    <div style={{ padding: 16, overflowX: 'auto' }}>
-      <div style={{ display: 'flex', gap: 16, width: 'max-content' }}>
-        {senestiaCiScale.map((item) => (
-          <FoundationColor
-            key={item.step}
-            name={`Foundation.Senestia CI.${item.step}`}
-            value={item.value}
-            contrast="Lc 00 / Lc 00"
-            note={item.note}
-            isMainColor={item.isMainColor}
-          />
-        ))}
-      </div>
-    </div>
-  ),
 };
 
 export const CI100 = buildColorStory(100);

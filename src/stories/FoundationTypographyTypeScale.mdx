@@ -1,0 +1,424 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundation/Typography" />
+
+<div
+  style={{
+    background: '#ffffff',
+    padding: '48px 0',
+    margin: '-24px -24px 24px',
+  }}
+>
+  <div style={{ maxWidth: 760, padding: '0 24px', margin: '0 auto' }}>
+    <h1 style={{ margin: 0, fontSize: 48, lineHeight: '56px', color: '#111827' }}>
+      Typography
+    </h1>
+    <p style={{ margin: '12px 0 0', color: '#6a6e83', fontSize: 16, lineHeight: '24px' }}>
+      typography is our system of fonts and text styles.
+    </p>
+  </div>
+</div>
+
+<div
+  style={{
+    marginTop: 24,
+    marginBottom: 12,
+    fontSize: 12,
+    fontWeight: 800,
+    letterSpacing: '0.08em',
+    color: '#6a6e83',
+    textTransform: 'uppercase',
+  }}
+>
+  Type scale
+</div>
+
+<div style={{ overflowX: 'auto', padding: '0 0 24px' }}>
+  <table
+    style={{
+      width: '100%',
+      borderCollapse: 'collapse',
+      minWidth: 980,
+      fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+      background: '#ffffff',
+    }}
+  >
+    <thead>
+      <tr>
+        {['STYLE', 'SIZE', 'L.HEIGHT', 'WEIGHT', 'TOKEN', 'PREVIEW'].map((h) => (
+          <th
+            key={h}
+            style={{
+              textAlign: 'left',
+              padding: '14px 12px',
+              borderBottom: '1px solid #ebecef',
+              color: '#6a6e83',
+              fontSize: 12,
+              fontWeight: 800,
+              whiteSpace: 'nowrap',
+              background: '#fbfbfd',
+            }}
+          >
+            {h}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {[
+        // Values sourced from Figma node `87-2520`.
+        {
+          badge: 'HEADING',
+          scale: 'Heading 1 / H1',
+          token: '--heading-h1',
+          typeface: 'Sarabun',
+          fontSizePx: 36,
+          lineHeightPx: 52,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Main page title',
+        },
+        {
+          badge: 'HEADING',
+          scale: 'Heading 2 / H2',
+          token: '--heading-h2',
+          typeface: 'Sarabun',
+          fontSizePx: 28,
+          lineHeightPx: 40,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Section title',
+        },
+        {
+          badge: 'HEADING',
+          scale: 'Heading 3 / H3',
+          token: '--heading-h3',
+          typeface: 'Sarabun',
+          fontSizePx: 24,
+          lineHeightPx: 36,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Card / module title',
+        },
+        {
+          badge: 'HEADING',
+          scale: 'Heading 4 / H4',
+          token: '--heading-h4',
+          typeface: 'Sarabun',
+          fontSizePx: 18,
+          lineHeightPx: 28,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Page section title',
+        },
+        {
+          badge: 'HEADING',
+          scale: 'Heading 5 / H5',
+          token: '--heading-h5',
+          typeface: 'Sarabun',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Small headings / lead',
+        },
+        {
+          badge: 'HEADING',
+          scale: 'Heading 6 / H6',
+          token: '--heading-h6',
+          typeface: 'Sarabun',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Sub titles',
+        },
+        {
+          badge: 'BODY',
+          scale: 'Body 1 / B1',
+          token: '--body-b1',
+          typeface: 'IBM Plex Sans Thai',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 400,
+          weightLabel: '400',
+          previewText: 'Supporting content',
+        },
+        {
+          badge: 'BODY',
+          scale: 'Body 2 / B2',
+          token: '--body-b2',
+          typeface: 'IBM Plex Sans Thai',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 400,
+          weightLabel: '400',
+          previewText: 'Supporting content',
+        },
+        {
+          badge: 'BODY',
+          scale: 'Body 3 / B3',
+          token: '--body-b3',
+          typeface: 'IBM Plex Sans Thai',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 400,
+          weightLabel: '400',
+          previewText: 'Supporting content',
+        },
+        {
+          badge: 'CAPTION',
+          scale: 'Caption 1 / C1',
+          token: '--caption-c1',
+          typeface: 'Sarabun',
+          fontSizePx: 24,
+          lineHeightPx: 36,
+          fontWeight: 500,
+          weightLabel: '500',
+          previewText: 'Helper text',
+        },
+        {
+          badge: 'CAPTION',
+          scale: 'Caption 2 / C2',
+          token: '--caption-c2',
+          typeface: 'Sarabun',
+          fontSizePx: 18,
+          lineHeightPx: 26,
+          fontWeight: 500,
+          weightLabel: '500',
+          previewText: 'Helper text',
+        },
+        {
+          badge: 'CAPTION',
+          scale: 'Caption 3 / C3',
+          token: '--caption-c3',
+          typeface: 'Sarabun',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 500,
+          weightLabel: '500',
+          previewText: 'Helper text',
+        },
+        {
+          badge: 'CAPTION',
+          scale: 'Caption 4 / C4',
+          token: '--caption-c4',
+          typeface: 'Sarabun',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 500,
+          weightLabel: '500',
+          previewText: 'Helper text',
+        },
+        {
+          badge: 'LABEL',
+          scale: 'Label 1 / L1',
+          token: '--label-l1',
+          typeface: 'Sarabun',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Field label',
+        },
+        {
+          badge: 'LABEL',
+          scale: 'Label 2 / L2',
+          token: '--label-l2',
+          typeface: 'Sarabun',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Field label',
+        },
+        {
+          badge: 'LABEL',
+          scale: 'Label 3 / L3',
+          token: '--label-l3',
+          typeface: 'Sarabun',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 700,
+          weightLabel: '700',
+          previewText: 'Field label',
+        },
+      ].map((r) => (
+        <tr key={r.token}>
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
+              minWidth: 320,
+            }}
+          >
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+              <span
+                style={{
+                  background: '#dbeafe',
+                  color: '#1d4ed8',
+                  padding: '4px 10px',
+                  borderRadius: 8,
+                  fontWeight: 800,
+                  fontSize: 12,
+                  letterSpacing: '0.02em',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {r.badge}
+              </span>
+              <div
+                style={{
+                  fontFamily:
+                    r.typeface === 'IBM Plex Sans Thai'
+                      ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
+                      : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                  fontWeight: r.fontWeight,
+                  fontSize: r.fontSizePx,
+                  lineHeight: `${r.lineHeightPx}px`,
+                  color: '#111827',
+                  whiteSpace: 'normal',
+                }}
+              >
+                {r.scale.split(' / ')[0]}
+              </div>
+            </div>
+          </td>
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
+              fontSize: 13,
+              color: '#111827',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <div
+              style={{
+                fontFamily:
+                  r.typeface === 'IBM Plex Sans Thai'
+                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
+                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {r.fontSizePx}
+            </div>
+          </td>
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
+              fontSize: 13,
+              color: '#111827',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <div
+              style={{
+                fontFamily:
+                  r.typeface === 'IBM Plex Sans Thai'
+                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
+                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {r.lineHeightPx}
+            </div>
+          </td>
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
+              fontSize: 13,
+              color: '#111827',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <div
+              style={{
+                fontFamily:
+                  r.typeface === 'IBM Plex Sans Thai'
+                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
+                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {r.weightLabel}
+            </div>
+          </td>
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
+              fontSize: 13,
+              color: '#111827',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '6px 12px',
+                borderRadius: 10,
+                border: '1px solid #eef2ff',
+                background: '#f8fafc',
+                color: '#6b7280',
+                fontWeight: 700,
+                fontSize: 12,
+              }}
+            >
+              {r.token}
+            </span>
+          </td>
+          <td
+            style={{
+              padding: '14px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
+              minWidth: 260,
+            }}
+          >
+            <div
+              style={{
+                fontFamily:
+                  r.typeface === 'IBM Plex Sans Thai'
+                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
+                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+                whiteSpace: 'normal',
+                overflow: 'visible',
+                wordBreak: 'break-word',
+              }}
+              title={r.previewText}
+            >
+              {r.previewText}
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
