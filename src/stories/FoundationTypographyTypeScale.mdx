@@ -2,21 +2,10 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Foundation/Typography" />
 
-<div
-  style={{
-    background: '#ffffff',
-    padding: '48px 0',
-    margin: '-24px -24px 24px',
-  }}
->
-  <div style={{ maxWidth: 760, padding: '0 24px', margin: '0 auto' }}>
-    <h1 style={{ margin: 0, fontSize: 48, lineHeight: '56px', color: '#111827' }}>
-      Typography
-    </h1>
-    <p style={{ margin: '12px 0 0', color: '#6a6e83', fontSize: 16, lineHeight: '24px' }}>
-      typography is our system of fonts and text styles.
-    </p>
-  </div>
+<div style={{ fontSize: 32, fontWeight: 800, color: '#1B1D22', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif', lineHeight: 1.3, margin: '20px 0 8px' }}>Typography</div>
+
+<div style={{ color: '#6a6e83', fontSize: 16, lineHeight: '26px', fontFamily: 'system-ui, -apple-system, sans-serif', maxWidth: 520, marginBottom: 32 }}>
+  ระบบ typography ของ design system — ครอบคลุม type scale, token, และ preview สำหรับ font ทุก style
 </div>
 
 <div
@@ -45,7 +34,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
   >
     <thead>
       <tr>
-        {['STYLE', 'SIZE', 'L.HEIGHT', 'WEIGHT', 'TOKEN', 'PREVIEW'].map((h) => (
+        {['STYLE', 'SIZE', 'L.HEIGHT', 'WEIGHT', 'FONT FAMILY', 'TOKEN', 'PREVIEW'].map((h) => (
           <th
             key={h}
             style={{
@@ -66,202 +55,303 @@ import { Meta } from '@storybook/addon-docs/blocks';
     </thead>
     <tbody>
       {[
-        // Values sourced from Figma node `87-2520`.
+        // ── HEADING ─────────────────────────────────────────────────────────
         {
           badge: 'HEADING',
-          scale: 'Heading 1 / H1',
-          token: '--heading-h1',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#dbeafe', text: '#1d4ed8' },
+          scale: 'Heading 1',
+          token: 'Heading/H1',
           fontSizePx: 36,
           lineHeightPx: 52,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Main page title',
         },
         {
           badge: 'HEADING',
-          scale: 'Heading 2 / H2',
-          token: '--heading-h2',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#dbeafe', text: '#1d4ed8' },
+          scale: 'Heading 2',
+          token: 'Heading/H2',
           fontSizePx: 28,
           lineHeightPx: 40,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Section title',
         },
         {
           badge: 'HEADING',
-          scale: 'Heading 3 / H3',
-          token: '--heading-h3',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#dbeafe', text: '#1d4ed8' },
+          scale: 'Heading 3',
+          token: 'Heading/H3',
           fontSizePx: 24,
           lineHeightPx: 36,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Card / module title',
         },
         {
           badge: 'HEADING',
-          scale: 'Heading 4 / H4',
-          token: '--heading-h4',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#dbeafe', text: '#1d4ed8' },
+          scale: 'Heading 4',
+          token: 'Heading/H4',
           fontSizePx: 18,
           lineHeightPx: 28,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Page section title',
         },
         {
           badge: 'HEADING',
-          scale: 'Heading 5 / H5',
-          token: '--heading-h5',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#dbeafe', text: '#1d4ed8' },
+          scale: 'Heading 5',
+          token: 'Heading/H5',
           fontSizePx: 16,
           lineHeightPx: 24,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Small headings / lead',
         },
         {
           badge: 'HEADING',
-          scale: 'Heading 6 / H6',
-          token: '--heading-h6',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#dbeafe', text: '#1d4ed8' },
+          scale: 'Heading 6',
+          token: 'Heading/H6',
           fontSizePx: 14,
           lineHeightPx: 20,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Sub titles',
         },
-        {
-          badge: 'BODY',
-          scale: 'Body 1 / B1',
-          token: '--body-b1',
-          typeface: 'IBM Plex Sans Thai',
-          fontSizePx: 16,
-          lineHeightPx: 24,
-          fontWeight: 400,
-          weightLabel: '400',
-          previewText: 'Supporting content',
-        },
-        {
-          badge: 'BODY',
-          scale: 'Body 2 / B2',
-          token: '--body-b2',
-          typeface: 'IBM Plex Sans Thai',
-          fontSizePx: 14,
-          lineHeightPx: 20,
-          fontWeight: 400,
-          weightLabel: '400',
-          previewText: 'Supporting content',
-        },
-        {
-          badge: 'BODY',
-          scale: 'Body 3 / B3',
-          token: '--body-b3',
-          typeface: 'IBM Plex Sans Thai',
-          fontSizePx: 12,
-          lineHeightPx: 18,
-          fontWeight: 400,
-          weightLabel: '400',
-          previewText: 'Supporting content',
-        },
+        // ── CAPTION ─────────────────────────────────────────────────────────
         {
           badge: 'CAPTION',
-          scale: 'Caption 1 / C1',
-          token: '--caption-c1',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption 1',
+          token: 'Caption/C1',
           fontSizePx: 24,
           lineHeightPx: 36,
           fontWeight: 500,
-          weightLabel: '500',
           previewText: 'Helper text',
         },
         {
           badge: 'CAPTION',
-          scale: 'Caption 2 / C2',
-          token: '--caption-c2',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption 2',
+          token: 'Caption/C2',
           fontSizePx: 18,
           lineHeightPx: 26,
           fontWeight: 500,
-          weightLabel: '500',
           previewText: 'Helper text',
         },
         {
           badge: 'CAPTION',
-          scale: 'Caption 3 / C3',
-          token: '--caption-c3',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption 3',
+          token: 'Caption/C3',
           fontSizePx: 16,
           lineHeightPx: 24,
           fontWeight: 500,
-          weightLabel: '500',
           previewText: 'Helper text',
         },
         {
           badge: 'CAPTION',
-          scale: 'Caption 4 / C4',
-          token: '--caption-c4',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption 4',
+          token: 'Caption/C4',
           fontSizePx: 14,
           lineHeightPx: 20,
           fontWeight: 500,
-          weightLabel: '500',
           previewText: 'Helper text',
         },
         {
+          badge: 'CAPTION',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption 5',
+          token: 'Caption/C5',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 500,
+          previewText: 'Helper text',
+        },
+        // ── LABEL ───────────────────────────────────────────────────────────
+        {
           badge: 'LABEL',
-          scale: 'Label 1 / L1',
-          token: '--label-l1',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#d1fae5', text: '#065f46' },
+          scale: 'Label 1',
+          token: 'Label/L1',
           fontSizePx: 16,
           lineHeightPx: 24,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Field label',
         },
         {
           badge: 'LABEL',
-          scale: 'Label 2 / L2',
-          token: '--label-l2',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#d1fae5', text: '#065f46' },
+          scale: 'Label 2',
+          token: 'Label/L2',
           fontSizePx: 14,
           lineHeightPx: 20,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Field label',
         },
         {
           badge: 'LABEL',
-          scale: 'Label 3 / L3',
-          token: '--label-l3',
-          typeface: 'Sarabun',
+          badgeColor: { bg: '#d1fae5', text: '#065f46' },
+          scale: 'Label 3',
+          token: 'Label/L3',
           fontSizePx: 12,
           lineHeightPx: 18,
           fontWeight: 700,
-          weightLabel: '700',
           previewText: 'Field label',
+        },
+        // ── BODY ────────────────────────────────────────────────────────────
+        {
+          badge: 'BODY',
+          badgeColor: { bg: '#ede9fe', text: '#5b21b6' },
+          scale: 'Body 1',
+          token: 'Body/B1',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 400,
+          previewText: 'Supporting content',
+        },
+        {
+          badge: 'BODY',
+          badgeColor: { bg: '#ede9fe', text: '#5b21b6' },
+          scale: 'Body 2',
+          token: 'Body/B2',
+          fontSizePx: 14,
+          lineHeightPx: 22,
+          fontWeight: 400,
+          previewText: 'Supporting content',
+        },
+        {
+          badge: 'BODY',
+          badgeColor: { bg: '#ede9fe', text: '#5b21b6' },
+          scale: 'Body 3',
+          token: 'Body/B3',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 400,
+          previewText: 'Supporting content',
+        },
+        // ── SUPPORT ─────────────────────────────────────────────────────────
+        {
+          badge: 'SUPPORT',
+          badgeColor: { bg: '#ccfbf1', text: '#0f766e' },
+          scale: 'Support S1',
+          token: 'Support/S1',
+          fontSizePx: 10,
+          lineHeightPx: 14,
+          fontWeight: 700,
+          previewText: 'Support text',
+        },
+        {
+          badge: 'SUPPORT',
+          badgeColor: { bg: '#ccfbf1', text: '#0f766e' },
+          scale: 'Support S2',
+          token: 'Support/S2',
+          fontSizePx: 10,
+          lineHeightPx: 14,
+          fontWeight: 500,
+          previewText: 'Support text',
+        },
+        // ── LINK BOLD ───────────────────────────────────────────────────────
+        {
+          badge: 'LINK BOLD',
+          badgeColor: { bg: '#fee2e2', text: '#991b1b' },
+          scale: 'Link Bold 1',
+          token: 'Link/Bold1',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 700,
+          previewText: 'Link text',
+        },
+        {
+          badge: 'LINK BOLD',
+          badgeColor: { bg: '#fee2e2', text: '#991b1b' },
+          scale: 'Link Bold 2',
+          token: 'Link/Bold2',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 700,
+          previewText: 'Link text',
+        },
+        {
+          badge: 'LINK BOLD',
+          badgeColor: { bg: '#fee2e2', text: '#991b1b' },
+          scale: 'Link Bold 3',
+          token: 'Link/Bold3',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 700,
+          previewText: 'Link text',
+        },
+        {
+          badge: 'LINK BOLD',
+          badgeColor: { bg: '#fee2e2', text: '#991b1b' },
+          scale: 'Link Bold 4',
+          token: 'Link/Bold4',
+          fontSizePx: 10,
+          lineHeightPx: 14,
+          fontWeight: 700,
+          previewText: 'Link text',
+        },
+        // ── LINK MEDIUM ─────────────────────────────────────────────────────
+        {
+          badge: 'LINK MEDIUM',
+          badgeColor: { bg: '#fef9c3', text: '#854d0e' },
+          scale: 'Link Medium 1',
+          token: 'Link/Medium1',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 500,
+          previewText: 'Link text',
+        },
+        {
+          badge: 'LINK MEDIUM',
+          badgeColor: { bg: '#fef9c3', text: '#854d0e' },
+          scale: 'Link Medium 2',
+          token: 'Link/Medium2',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 500,
+          previewText: 'Link text',
+        },
+        {
+          badge: 'LINK MEDIUM',
+          badgeColor: { bg: '#fef9c3', text: '#854d0e' },
+          scale: 'Link Medium 3',
+          token: 'Link/Medium3',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 500,
+          previewText: 'Link text',
+        },
+        {
+          badge: 'LINK MEDIUM',
+          badgeColor: { bg: '#fef9c3', text: '#854d0e' },
+          scale: 'Link Medium 4',
+          token: 'Link/Medium4',
+          fontSizePx: 10,
+          lineHeightPx: 14,
+          fontWeight: 500,
+          previewText: 'Link text',
         },
       ].map((r) => (
         <tr key={r.token}>
+          {/* STYLE */}
           <td
             style={{
               padding: '18px 12px',
               borderBottom: '1px solid #f0f1f4',
               verticalAlign: 'top',
-              minWidth: 320,
+              minWidth: 280,
             }}
           >
             <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <span
                 style={{
-                  background: '#dbeafe',
-                  color: '#1d4ed8',
+                  background: r.badgeColor.bg,
+                  color: r.badgeColor.text,
                   padding: '4px 10px',
                   borderRadius: 8,
                   fontWeight: 800,
-                  fontSize: 12,
+                  fontSize: 11,
                   letterSpacing: '0.02em',
                   whiteSpace: 'nowrap',
                 }}
@@ -270,10 +360,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
               </span>
               <div
                 style={{
-                  fontFamily:
-                    r.typeface === 'IBM Plex Sans Thai'
-                      ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
-                      : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                  fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
                   fontWeight: r.fontWeight,
                   fontSize: r.fontSizePx,
                   lineHeight: `${r.lineHeightPx}px`,
@@ -281,95 +368,105 @@ import { Meta } from '@storybook/addon-docs/blocks';
                   whiteSpace: 'normal',
                 }}
               >
-                {r.scale.split(' / ')[0]}
+                {r.scale}
               </div>
             </div>
           </td>
+          {/* SIZE */}
           <td
             style={{
               padding: '18px 12px',
               borderBottom: '1px solid #f0f1f4',
               verticalAlign: 'top',
-              fontSize: 13,
-              color: '#111827',
               whiteSpace: 'nowrap',
             }}
           >
             <div
               style={{
-                fontFamily:
-                  r.typeface === 'IBM Plex Sans Thai'
-                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
-                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
                 fontWeight: r.fontWeight,
                 fontSize: r.fontSizePx,
                 lineHeight: `${r.lineHeightPx}px`,
                 color: '#111827',
-                whiteSpace: 'nowrap',
               }}
             >
               {r.fontSizePx}
             </div>
           </td>
+          {/* LINE HEIGHT */}
           <td
             style={{
               padding: '18px 12px',
               borderBottom: '1px solid #f0f1f4',
               verticalAlign: 'top',
-              fontSize: 13,
-              color: '#111827',
               whiteSpace: 'nowrap',
             }}
           >
             <div
               style={{
-                fontFamily:
-                  r.typeface === 'IBM Plex Sans Thai'
-                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
-                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
                 fontWeight: r.fontWeight,
                 fontSize: r.fontSizePx,
                 lineHeight: `${r.lineHeightPx}px`,
                 color: '#111827',
-                whiteSpace: 'nowrap',
               }}
             >
               {r.lineHeightPx}
             </div>
           </td>
+          {/* WEIGHT */}
           <td
             style={{
               padding: '18px 12px',
               borderBottom: '1px solid #f0f1f4',
               verticalAlign: 'top',
-              fontSize: 13,
-              color: '#111827',
               whiteSpace: 'nowrap',
             }}
           >
             <div
               style={{
-                fontFamily:
-                  r.typeface === 'IBM Plex Sans Thai'
-                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
-                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
                 fontWeight: r.fontWeight,
                 fontSize: r.fontSizePx,
                 lineHeight: `${r.lineHeightPx}px`,
                 color: '#111827',
-                whiteSpace: 'nowrap',
               }}
             >
-              {r.weightLabel}
+              {r.fontWeight}
             </div>
           </td>
+          {/* FONT FAMILY */}
           <td
             style={{
               padding: '18px 12px',
               borderBottom: '1px solid #f0f1f4',
               verticalAlign: 'top',
-              fontSize: 13,
-              color: '#111827',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '4px 10px',
+                borderRadius: 8,
+                border: '1px solid #e5e7eb',
+                background: '#f9fafb',
+                color: '#374151',
+                fontWeight: 500,
+                fontSize: 12,
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+              }}
+            >
+              Sarabun
+            </span>
+          </td>
+          {/* TOKEN */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #f0f1f4',
+              verticalAlign: 'top',
               whiteSpace: 'nowrap',
             }}
           >
@@ -384,11 +481,13 @@ import { Meta } from '@storybook/addon-docs/blocks';
                 color: '#6b7280',
                 fontWeight: 700,
                 fontSize: 12,
+                fontFamily: `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace`,
               }}
             >
               {r.token}
             </span>
           </td>
+          {/* PREVIEW */}
           <td
             style={{
               padding: '14px 12px',
@@ -399,10 +498,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
           >
             <div
               style={{
-                fontFamily:
-                  r.typeface === 'IBM Plex Sans Thai'
-                    ? `'IBM Plex Sans Thai', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`
-                    : `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
                 fontWeight: r.fontWeight,
                 fontSize: r.fontSizePx,
                 lineHeight: `${r.lineHeightPx}px`,
@@ -411,7 +507,6 @@ import { Meta } from '@storybook/addon-docs/blocks';
                 overflow: 'visible',
                 wordBreak: 'break-word',
               }}
-              title={r.previewText}
             >
               {r.previewText}
             </div>
@@ -422,3 +517,360 @@ import { Meta } from '@storybook/addon-docs/blocks';
   </table>
 </div>
 
+{/* ── SPECIAL SET FOR TEST ─────────────────────────────────────────────── */}
+
+<div
+  style={{
+    marginTop: 48,
+    marginBottom: 12,
+    display: 'flex',
+    alignItems: 'center',
+    gap: 12,
+  }}
+>
+  <div
+    style={{
+      fontSize: 12,
+      fontWeight: 800,
+      letterSpacing: '0.08em',
+      color: '#6a6e83',
+      textTransform: 'uppercase',
+    }}
+  >
+    Special Set for Test
+  </div>
+  <span
+    style={{
+      background: '#fef9c3',
+      color: '#854d0e',
+      border: '1px solid #fde68a',
+      borderRadius: 6,
+      padding: '2px 10px',
+      fontSize: 11,
+      fontWeight: 700,
+    }}
+  >
+    Can remove if not work
+  </span>
+</div>
+
+<div style={{ overflowX: 'auto', padding: '0 0 24px' }}>
+  <table
+    style={{
+      width: '100%',
+      borderCollapse: 'collapse',
+      minWidth: 980,
+      fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+      background: '#fffdf5',
+      border: '1px dashed #fde68a',
+      borderRadius: 8,
+    }}
+  >
+    <thead>
+      <tr>
+        {['STYLE', 'SIZE', 'L.HEIGHT', 'WEIGHT', 'FONT FAMILY', 'TOKEN', 'PREVIEW'].map((h) => (
+          <th
+            key={h}
+            style={{
+              textAlign: 'left',
+              padding: '14px 12px',
+              borderBottom: '1px solid #fde68a',
+              color: '#6a6e83',
+              fontSize: 12,
+              fontWeight: 800,
+              whiteSpace: 'nowrap',
+              background: '#fefce8',
+            }}
+          >
+            {h}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {[
+        // ── LABEL TRIM ──────────────────────────────────────────────────────
+        {
+          badge: 'LABEL TRIM',
+          badgeColor: { bg: '#fef3c7', text: '#92400e' },
+          scale: 'Label Trim 1',
+          token: 'Label Trim/LT1',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 700,
+          desc: 'Fixed-Height Components, Vertical Centering (e.g., Input Label, Text inside Buttons, Tabs).',
+          previewText: 'A Visual Type Scale',
+        },
+        {
+          badge: 'LABEL TRIM',
+          badgeColor: { bg: '#fef3c7', text: '#92400e' },
+          scale: 'Label Trim 2',
+          token: 'Label Trim/LT2',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 700,
+          desc: 'Fixed-Height Components, Vertical Centering (e.g., Input Label, Text inside Buttons, Tabs).',
+          previewText: 'A Visual Type Scale',
+        },
+        {
+          badge: 'LABEL TRIM',
+          badgeColor: { bg: '#fef3c7', text: '#92400e' },
+          scale: 'Label Trim 3',
+          token: 'Label Trim/LT3',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 700,
+          desc: 'Fixed-Height Components, Vertical Centering (e.g., Input Label, Text inside Buttons, Tabs).',
+          previewText: 'A Visual Type Scale',
+        },
+        // ── CAPTION TRIM ────────────────────────────────────────────────────
+        {
+          badge: 'CAPTION TRIM',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption Trim 1',
+          token: 'Caption Trim/CT1',
+          fontSizePx: 24,
+          lineHeightPx: 36,
+          fontWeight: 500,
+          desc: 'Fixed-Height Components, Vertical Centering (e.g., Input Label, Text inside Buttons, Tabs).',
+          previewText: 'A Visual Type Scale',
+        },
+        {
+          badge: 'CAPTION TRIM',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption Trim 2',
+          token: 'Caption Trim/CT2',
+          fontSizePx: 18,
+          lineHeightPx: 26,
+          fontWeight: 500,
+          desc: 'Fixed-Height Components, Vertical Centering (e.g., Input Label, Text inside Buttons, Tabs).',
+          previewText: 'A Visual Type Scale',
+        },
+        {
+          badge: 'CAPTION TRIM',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption Trim 3',
+          token: 'Caption Trim/CT3',
+          fontSizePx: 16,
+          lineHeightPx: 24,
+          fontWeight: 500,
+          desc: 'Tight UI Containers, Dense Layouts (e.g., Small status pills, Micro-badges, Dense table cells).',
+          previewText: 'A Visual Type Scale',
+        },
+        {
+          badge: 'CAPTION TRIM',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption Trim 4',
+          token: 'Caption Trim/CT4',
+          fontSizePx: 14,
+          lineHeightPx: 20,
+          fontWeight: 500,
+          desc: 'Tight UI Containers, Dense Layouts (e.g., Small status pills, Micro-badges, Dense table cells).',
+          previewText: 'A Visual Type Scale',
+        },
+        {
+          badge: 'CAPTION TRIM',
+          badgeColor: { bg: '#fce7f3', text: '#9d174d' },
+          scale: 'Caption Trim 5',
+          token: 'Caption Trim/CT5',
+          fontSizePx: 12,
+          lineHeightPx: 18,
+          fontWeight: 500,
+          desc: 'Tight UI Containers, Dense Layouts (e.g., Small status pills, Micro-badges, Dense table cells).',
+          previewText: 'A Visual Type Scale',
+        },
+      ].map((r) => (
+        <tr key={r.token}>
+          {/* STYLE */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              minWidth: 280,
+            }}
+          >
+            <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                <span
+                  style={{
+                    background: r.badgeColor.bg,
+                    color: r.badgeColor.text,
+                    padding: '4px 10px',
+                    borderRadius: 8,
+                    fontWeight: 800,
+                    fontSize: 11,
+                    letterSpacing: '0.02em',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {r.badge}
+                </span>
+                <div
+                  style={{
+                    fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                    fontWeight: r.fontWeight,
+                    fontSize: r.fontSizePx,
+                    lineHeight: `${r.lineHeightPx}px`,
+                    color: '#111827',
+                  }}
+                >
+                  {r.scale}
+                </div>
+              </div>
+              <div
+                style={{
+                  fontSize: 12,
+                  lineHeight: '18px',
+                  color: '#6a6e83',
+                  fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+                  maxWidth: 260,
+                }}
+              >
+                {r.desc}
+              </div>
+            </div>
+          </td>
+          {/* SIZE */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <div
+              style={{
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+              }}
+            >
+              {r.fontSizePx}
+            </div>
+          </td>
+          {/* LINE HEIGHT */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <div
+              style={{
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+              }}
+            >
+              {r.lineHeightPx}
+            </div>
+          </td>
+          {/* WEIGHT */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <div
+              style={{
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+              }}
+            >
+              {r.fontWeight}
+            </div>
+          </td>
+          {/* FONT FAMILY */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '4px 10px',
+                borderRadius: 8,
+                border: '1px solid #fde68a',
+                background: '#fefce8',
+                color: '#374151',
+                fontWeight: 500,
+                fontSize: 12,
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+              }}
+            >
+              Sarabun
+            </span>
+          </td>
+          {/* TOKEN */}
+          <td
+            style={{
+              padding: '18px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '6px 12px',
+                borderRadius: 10,
+                border: '1px solid #fde68a',
+                background: '#fefce8',
+                color: '#6b7280',
+                fontWeight: 700,
+                fontSize: 12,
+                fontFamily: `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace`,
+              }}
+            >
+              {r.token}
+            </span>
+          </td>
+          {/* PREVIEW */}
+          <td
+            style={{
+              padding: '14px 12px',
+              borderBottom: '1px solid #fef9c3',
+              verticalAlign: 'top',
+              minWidth: 260,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+                fontWeight: r.fontWeight,
+                fontSize: r.fontSizePx,
+                lineHeight: `${r.lineHeightPx}px`,
+                color: '#111827',
+                whiteSpace: 'normal',
+                wordBreak: 'break-word',
+              }}
+            >
+              {r.previewText}
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

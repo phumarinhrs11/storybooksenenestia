@@ -1,0 +1,293 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting Started" />
+
+<div style={{
+  fontFamily: 'Sarabun, sans-serif',
+  maxWidth: 760,
+  padding: '40px 0 80px',
+}}>
+
+{/* Header */}
+<div style={{
+  display: 'flex',
+  alignItems: 'center',
+  gap: 16,
+  marginBottom: 32,
+}}>
+  <div style={{
+    width: 48,
+    height: 48,
+    background: 'linear-gradient(135deg, #5273A1 0%, #3B82F6 100%)',
+    borderRadius: 12,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  }}>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  </div>
+  <div>
+    <div style={{ fontSize: 28, fontWeight: 700, color: '#1B1D22', lineHeight: 1.2 }}>
+      Senestia Design System
+    </div>
+    <div style={{ fontSize: 14, color: '#6A6E83', marginTop: 4 }}>
+      Component library สำหรับ React — พร้อมใช้งานสำหรับ engineer ทันที
+    </div>
+  </div>
+</div>
+
+{/* Divider */}
+<div style={{ borderTop: '1px solid #EBECEF', marginBottom: 40 }} />
+
+{/* Step 1 */}
+<div style={{ marginBottom: 48 }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+    <div style={{
+      width: 28, height: 28, borderRadius: '50%',
+      background: '#5273A1', color: 'white',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 13, fontWeight: 700, flexShrink: 0,
+    }}>1</div>
+    <div style={{ fontSize: 20, fontWeight: 700, color: '#1B1D22' }}>Installation</div>
+  </div>
+  <div style={{ fontSize: 14, color: '#6A6E83', marginBottom: 14, lineHeight: 1.7 }}>
+    ติดตั้ง library และ peer dependencies ที่จำเป็น
+  </div>
+  <div style={{
+    background: '#1B1D22', borderRadius: 10, padding: '18px 22px',
+    fontFamily: 'monospace', fontSize: 13, color: '#E8EAF0', lineHeight: 1.8,
+  }}>
+    <span style={{ color: '#9A9DAD' }}># npm</span><br/>
+    <span style={{ color: '#78B4FF' }}>npm</span> install <span style={{ color: '#A8D8A8' }}>@senestia/ui</span> lucide-react<br/>
+    <br/>
+    <span style={{ color: '#9A9DAD' }}># yarn</span><br/>
+    <span style={{ color: '#78B4FF' }}>yarn</span> add <span style={{ color: '#A8D8A8' }}>@senestia/ui</span> lucide-react<br/>
+    <br/>
+    <span style={{ color: '#9A9DAD' }}># pnpm</span><br/>
+    <span style={{ color: '#78B4FF' }}>pnpm</span> add <span style={{ color: '#A8D8A8' }}>@senestia/ui</span> lucide-react
+  </div>
+  <div style={{
+    marginTop: 12, padding: '10px 14px',
+    background: '#F0F4FF', borderRadius: 8, borderLeft: '3px solid #5273A1',
+    fontSize: 13, color: '#5273A1', lineHeight: 1.6,
+  }}>
+    <strong>Peer dependencies:</strong> react ≥18, react-dom ≥18, lucide-react ≥0.400.0
+  </div>
+</div>
+
+{/* Step 2 */}
+<div style={{ marginBottom: 48 }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+    <div style={{
+      width: 28, height: 28, borderRadius: '50%',
+      background: '#5273A1', color: 'white',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 13, fontWeight: 700, flexShrink: 0,
+    }}>2</div>
+    <div style={{ fontSize: 20, fontWeight: 700, color: '#1B1D22' }}>Import Font</div>
+  </div>
+  <div style={{ fontSize: 14, color: '#6A6E83', marginBottom: 14, lineHeight: 1.7 }}>
+    Design system ใช้ฟอนต์ <strong>Sarabun</strong> เพิ่ม Google Font ใน <code style={{ background: '#F3F4F6', padding: '1px 6px', borderRadius: 4, fontSize: 13 }}>index.html</code>
+  </div>
+  <div style={{
+    background: '#1B1D22', borderRadius: 10, padding: '18px 22px',
+    fontFamily: 'monospace', fontSize: 13, color: '#E8EAF0', lineHeight: 1.8,
+  }}>
+    <span style={{ color: '#9A9DAD' }}>{`<!-- index.html <head> -->`}</span><br/>
+    <span style={{ color: '#78B4FF' }}>&lt;link</span> rel=<span style={{ color: '#A8D8A8' }}>"preconnect"</span> href=<span style={{ color: '#A8D8A8' }}>"https://fonts.googleapis.com"</span> /&gt;<br/>
+    <span style={{ color: '#78B4FF' }}>&lt;link</span> rel=<span style={{ color: '#A8D8A8' }}>"preconnect"</span> href=<span style={{ color: '#A8D8A8' }}>"https://fonts.gstatic.com"</span> crossOrigin /&gt;<br/>
+    <span style={{ color: '#78B4FF' }}>&lt;link</span> href=<span style={{ color: '#A8D8A8' }}>"https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap"</span> rel=<span style={{ color: '#A8D8A8' }}>"stylesheet"</span> /&gt;
+  </div>
+</div>
+
+{/* Step 3 */}
+<div style={{ marginBottom: 48 }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+    <div style={{
+      width: 28, height: 28, borderRadius: '50%',
+      background: '#5273A1', color: 'white',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 13, fontWeight: 700, flexShrink: 0,
+    }}>3</div>
+    <div style={{ fontSize: 20, fontWeight: 700, color: '#1B1D22' }}>Import & Use Components</div>
+  </div>
+  <div style={{ fontSize: 14, color: '#6A6E83', marginBottom: 14, lineHeight: 1.7 }}>
+    import component จาก <code style={{ background: '#F3F4F6', padding: '1px 6px', borderRadius: 4, fontSize: 13 }}>@senestia/ui</code> ได้เลย ไม่ต้องตั้งค่าอะไรเพิ่มเติม
+  </div>
+  <div style={{
+    background: '#1B1D22', borderRadius: 10, padding: '18px 22px',
+    fontFamily: 'monospace', fontSize: 13, color: '#E8EAF0', lineHeight: 1.8,
+  }}>
+    <span style={{ color: '#78B4FF' }}>import</span> {'{ Badge, InputField }'} <span style={{ color: '#78B4FF' }}>from</span> <span style={{ color: '#A8D8A8' }}>'@senestia/ui'</span><br/>
+    <br/>
+    <span style={{ color: '#9A9DAD' }}>// Badge — แสดง status หรือ label</span><br/>
+    <span style={{ color: '#CFD1D9' }}>&lt;</span><span style={{ color: '#78B4FF' }}>Badge</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>label</span>=<span style={{ color: '#A8D8A8' }}>"Active"</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>color</span>=<span style={{ color: '#A8D8A8' }}>"green"</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>size</span>=<span style={{ color: '#A8D8A8' }}>"md"</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>type</span>=<span style={{ color: '#A8D8A8' }}>"idle"</span><br/>
+    <span style={{ color: '#CFD1D9' }}>/&gt;</span><br/>
+    <br/>
+    <span style={{ color: '#9A9DAD' }}>// InputField — text input พร้อม label & helper</span><br/>
+    <span style={{ color: '#CFD1D9' }}>&lt;</span><span style={{ color: '#78B4FF' }}>InputField</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>label</span>=<span style={{ color: '#A8D8A8' }}>"Email"</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>placeholder</span>=<span style={{ color: '#A8D8A8' }}>"กรอก email"</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>size</span>=<span style={{ color: '#A8D8A8' }}>"md"</span><br/>
+    {'  '}<span style={{ color: '#FFCA7A' }}>state</span>=<span style={{ color: '#A8D8A8' }}>"default"</span><br/>
+    <span style={{ color: '#CFD1D9' }}>/&gt;</span>
+  </div>
+</div>
+
+{/* Step 4 */}
+<div style={{ marginBottom: 48 }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+    <div style={{
+      width: 28, height: 28, borderRadius: '50%',
+      background: '#5273A1', color: 'white',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 13, fontWeight: 700, flexShrink: 0,
+    }}>4</div>
+    <div style={{ fontSize: 20, fontWeight: 700, color: '#1B1D22' }}>Use Design Tokens</div>
+  </div>
+  <div style={{ fontSize: 14, color: '#6A6E83', marginBottom: 14, lineHeight: 1.7 }}>
+    ใช้ token จาก design system ใน custom component เพื่อให้ UI สอดคล้องกันทั้งระบบ
+  </div>
+  <div style={{
+    background: '#1B1D22', borderRadius: 10, padding: '18px 22px',
+    fontFamily: 'monospace', fontSize: 13, color: '#E8EAF0', lineHeight: 1.8,
+  }}>
+    <span style={{ color: '#78B4FF' }}>import</span> {'{ grayNeutral, status, ciPrimary, padding, radius, font }'} <span style={{ color: '#78B4FF' }}>from</span> <span style={{ color: '#A8D8A8' }}>'@senestia/ui'</span><br/>
+    <br/>
+    <span style={{ color: '#78B4FF' }}>const</span> <span style={{ color: '#FFCA7A' }}>MyCard</span> = () =&gt; (<br/>
+    {'  '}<span style={{ color: '#CFD1D9' }}>&lt;div</span> style={'{{'}
+    <br/>
+    {'    '}<span style={{ color: '#FFCA7A' }}>fontFamily</span>: font,<span style={{ color: '#9A9DAD' }}>{'  // Sarabun, sans-serif'}</span><br/>
+    {'    '}<span style={{ color: '#FFCA7A' }}>color</span>: grayNeutral.<span style={{ color: '#78B4FF' }}>fgHigh</span>,<span style={{ color: '#9A9DAD' }}>{'  // #1B1D22'}</span><br/>
+    {'    '}<span style={{ color: '#FFCA7A' }}>border</span>: <span style={{ color: '#A8D8A8' }}>`1px solid ${'{'}grayNeutral.borderMidgray{'}'}`</span>,<br/>
+    {'    '}<span style={{ color: '#FFCA7A' }}>borderRadius</span>: radius[<span style={{ color: '#A8D8A8' }}>'CR-3'</span>],<span style={{ color: '#9A9DAD' }}>{'  // 8px'}</span><br/>
+    {'    '}<span style={{ color: '#FFCA7A' }}>padding</span>: padding[<span style={{ color: '#A8D8A8' }}>'PD-6'</span>],<span style={{ color: '#9A9DAD' }}>{'  // 12px'}</span><br/>
+    {'  '}{'}}'}{'>'}<br/>
+    {'    '}Hello World<br/>
+    {'  '}<span style={{ color: '#CFD1D9' }}>&lt;/div&gt;</span><br/>
+    )
+  </div>
+</div>
+
+{/* Step 5 — TypeScript */}
+<div style={{ marginBottom: 48 }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+    <div style={{
+      width: 28, height: 28, borderRadius: '50%',
+      background: '#5273A1', color: 'white',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: 13, fontWeight: 700, flexShrink: 0,
+    }}>5</div>
+    <div style={{ fontSize: 20, fontWeight: 700, color: '#1B1D22' }}>TypeScript Types</div>
+  </div>
+  <div style={{ fontSize: 14, color: '#6A6E83', marginBottom: 14, lineHeight: 1.7 }}>
+    library มี type definitions ครบ — import type ได้โดยตรง
+  </div>
+  <div style={{
+    background: '#1B1D22', borderRadius: 10, padding: '18px 22px',
+    fontFamily: 'monospace', fontSize: 13, color: '#E8EAF0', lineHeight: 1.8,
+  }}>
+    <span style={{ color: '#78B4FF' }}>import type</span> {'{'}<br/>
+    {'  '}<span style={{ color: '#A8D8A8' }}>BadgeProps</span>,<br/>
+    {'  '}<span style={{ color: '#A8D8A8' }}>BadgeColor</span>,   <span style={{ color: '#9A9DAD' }}>// 'gray' | 'red' | 'orange' | 'yellow' | 'green' | ...</span><br/>
+    {'  '}<span style={{ color: '#A8D8A8' }}>BadgeSize</span>,    <span style={{ color: '#9A9DAD' }}>// 'sm' | 'md' | 'lg'</span><br/>
+    {'  '}<span style={{ color: '#A8D8A8' }}>BadgeType</span>,    <span style={{ color: '#9A9DAD' }}>// 'idle' | 'status-dot' | 'closable' | 'pill'</span><br/>
+    {'  '}<span style={{ color: '#A8D8A8' }}>InputFieldProps</span>,<br/>
+    {'  '}<span style={{ color: '#A8D8A8' }}>InputFieldState</span>, <span style={{ color: '#9A9DAD' }}>// 'default' | 'filled' | 'error' | 'disabled'</span><br/>
+    {'}'} <span style={{ color: '#78B4FF' }}>from</span> <span style={{ color: '#A8D8A8' }}>'@senestia/ui'</span>
+  </div>
+</div>
+
+{/* Divider */}
+<div style={{ borderTop: '1px solid #EBECEF', marginBottom: 40 }} />
+
+{/* Available Components */}
+<div style={{ marginBottom: 40 }}>
+  <div style={{ fontSize: 20, fontWeight: 700, color: '#1B1D22', marginBottom: 20 }}>
+    Available Components & Tokens
+  </div>
+  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+
+    {/* Components */}
+    <div style={{
+      border: '1px solid #EBECEF', borderRadius: 10, padding: '20px 22px',
+    }}>
+      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: '#9A9DAD', textTransform: 'uppercase', marginBottom: 14 }}>
+        Components
+      </div>
+      {[
+        ['Badge', 'Status label, closable, pill, dot'],
+        ['InputField', 'Text input พร้อม icon, state, size'],
+      ].map(([name, desc]) => (
+        <div key={name} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 12 }}>
+          <div style={{
+            marginTop: 2,
+            width: 6, height: 6, borderRadius: '50%',
+            background: '#5273A1', flexShrink: 0,
+          }} />
+          <div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#1B1D22' }}>{name}</div>
+            <div style={{ fontSize: 12, color: '#9A9DAD', marginTop: 2 }}>{desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* Tokens */}
+    <div style={{
+      border: '1px solid #EBECEF', borderRadius: 10, padding: '20px 22px',
+    }}>
+      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: '#9A9DAD', textTransform: 'uppercase', marginBottom: 14 }}>
+        Design Tokens
+      </div>
+      {[
+        ['grayNeutral', 'fg/high, fg/mid, fg/low, bg, border'],
+        ['status', 'error, warning, success'],
+        ['ciPrimary / oePrimary', 'Brand colors CI & OE'],
+        ['padding', 'PD-0 → PD-15 (0–80px)'],
+        ['radius', 'CR-0 → CR-10 (0–100px)'],
+        ['font', 'Sarabun, sans-serif'],
+      ].map(([name, desc]) => (
+        <div key={name} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 10 }}>
+          <div style={{
+            marginTop: 2,
+            width: 6, height: 6, borderRadius: '50%',
+            background: '#5273A1', flexShrink: 0,
+          }} />
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: '#1B1D22', fontFamily: 'monospace' }}>{name}</div>
+            <div style={{ fontSize: 12, color: '#9A9DAD', marginTop: 1 }}>{desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+{/* Footer note */}
+<div style={{
+  background: '#F8F8F9',
+  borderRadius: 10,
+  padding: '16px 20px',
+  fontSize: 13,
+  color: '#6A6E83',
+  lineHeight: 1.7,
+  display: 'flex',
+  gap: 12,
+  alignItems: 'flex-start',
+}}>
+  <div style={{ fontSize: 18, flexShrink: 0, marginTop: -1 }}>💡</div>
+  <div>
+    ดู props และ variant ทั้งหมดของแต่ละ component ได้ที่ sidebar ด้านซ้าย — ทุก component มี <strong>Playground</strong> ที่ปรับค่าได้ realtime
+    และ <strong>Props Table</strong> ที่แสดง type ทั้งหมด
+  </div>
+</div>
+
+</div>

@@ -1,8 +1,8 @@
 import React from 'react';
+import { Circle, Info, XCircle, Search, Eye } from 'lucide-react';
+import { grayNeutral, status, interactive, font } from './tokens';
 
-// Icon assets extracted from Figma node `46-2501`.
-const imgIconStroke = 'https://www.figma.com/api/mcp/asset/951147c5-1f65-429b-b60a-09c529fa99c5';
-const imgIconStroke1 = 'https://www.figma.com/api/mcp/asset/9fc2c935-34cd-41b2-8a91-793871cbe1fe';
+// ─── Types ───────────────────────────────────────────────────────────────────
 
 export type InputFieldState =
   | 'Idle'
@@ -10,15 +10,18 @@ export type InputFieldState =
   | 'Active'
   | 'Idle invalid'
   | 'Idle invalid hover'
+  | 'Idle invalid active'
   | 'Filled'
   | 'Filled hover'
+  | 'Filled active'
   | 'Filled invalid'
   | 'Filled invalid hover'
+  | 'Filled invalid active'
   | 'Disable'
   | 'Keyboard focus'
   | 'Skeleton';
 
-export type InputFieldSize = 'sm' | 'md';
+export type InputFieldSize = 'sm' | 'md' | 'lg';
 
 export type InputFieldTrailingIcon = 'clear' | 'password' | 'search';
 
@@ -28,93 +31,138 @@ export type InputFieldCounter = {
 };
 
 export interface InputFieldProps {
-  /**
-   * Label text displayed above or alongside the input.
-   */
+  /** Label text displayed above the input */
   label: string;
-  /**
-   * When true, show a required asterisk (*).
-   */
+  /** Show required asterisk (*) */
   required?: boolean;
-
-  /**
-   * Optional remark text next to label, like "(optional)".
-   */
+  /** Remark text next to label e.g. "(optional)" */
   labelRemark?: string;
-  /**
-   * Hint text displayed when there is no value.
-   */
+  /** Placeholder text */
   placeholder?: string;
-  /**
-   * Current input value.
-   */
+  /** Current value */
   value?: string;
-  /**
-   * Called when the user changes input value.
-   */
+  /** Called when value changes */
   onChange?: (value: string) => void;
-  /**
-   * Helper text displayed below the input (when not invalid).
-   */
+  /** Helper text below the input (hidden when invalid) */
   helperText?: string;
-  /**
-   * Error message displayed below the input (when invalid).
-   */
+  /** Error message below the input (shown when invalid state) */
   errorText?: string;
-  /**
-   * Visual state derived from your Figma variants.
-   */
+  /** Visual state from Figma */
   state?: InputFieldState;
-  /**
-   * Input size affects padding and font size.
-   */
+  /** Input size — affects height, font, and padding */
   size?: InputFieldSize;
-  /**
-   * Optional dropdown/prefix element shown on the left.
-   */
+  /** Leading dropdown prefix text */
   leadingDropdownText?: string;
-
   /**
-   * Optional left icon button (circle) inside the input.
+   * Leading icon inside the input (left side).
+   * - `true` → default Circle icon
+   * - `React.ElementType` → custom Lucide icon
+   * - `false/undefined` → no icon
    */
-  leadingIcon?: boolean;
-
-  /**
-   * Optional counter pill (e.g. `0 / 20`) displayed inside the input.
-   */
+  leadingIcon?: React.ElementType | boolean;
+  /** Counter pill e.g. `{ value: 0, max: 20 }` */
   counter?: InputFieldCounter;
-
-  /**
-   * Optional unit text displayed inside the input.
-   */
+  /** Unit text inside the input */
   unit?: string;
-  /**
-   * Optional icon button shown on the right.
-   */
+  /** Single trailing icon */
   trailingIcon?: InputFieldTrailingIcon;
-
-  /**
-   * Optional multiple icon buttons shown on the right.
-   * If provided, `trailingIcon` is ignored.
-   */
+  /** Multiple trailing icons (overrides trailingIcon) */
   trailingIcons?: InputFieldTrailingIcon[];
+  /** Show separator between trailing icons */
+  trailingIconSeparator?: boolean;
 }
 
-// Active / Keyboard focus ring tuned to Figma node `51-3770`.
-const focusRing = '0 0 0 2px #D7DFEA';
+// ─── Design tokens (from Figma) ──────────────────────────────────────────────
+
+/**
+ * Size tokens — matched to Figma nodes:
+ *   sm (Sm-32):  label C5 12/18  · input C4 14/20  · helper C5 12/18
+ *   md (Md-40):  label C4 14/20  · input C3 16/24  · helper C4 14/20
+ *   lg (Lg-48):  label C3 16/24  · input C3 16/24  · helper C4 14/20
+ *
+ * Spacing (per Figma sm node — gap-4 between all elements):
+ *   labelGap  = gap between label row and input box
+ *   helperGap = gap between input box and helper/error text
+ */
+const sizeTokens = {
+  sm: {
+    inputHeight: 32,
+    labelFontSize: 12, labelLineHeight: 18,
+    inputFontSize: 14, inputLineHeight: 20,
+    helperFontSize: 12, helperLineHeight: 18,
+    paddingX: 12,
+    iconSize: 16,
+    labelIconSize: 12,
+    labelGap: 4,    // label row → input
+    helperGap: 4,   // input → helper text
+    leadingPl: 8, leadingPr: 4, leadingPy: 6,
+    chevronSize: 14,
+    counterPadding: '1px 4px',
+    counterRadius: 4,
+    counterFontSize: 12, counterLineHeight: 18,
+    skeletonLabelH: 18, skeletonInputH: 32,
+  },
+  md: {
+    inputHeight: 40,
+    labelFontSize: 14, labelLineHeight: 20,
+    inputFontSize: 16, inputLineHeight: 24,
+    helperFontSize: 14, helperLineHeight: 20,
+    paddingX: 16,
+    iconSize: 20,
+    labelIconSize: 14,
+    labelGap: 6,    // label row → input
+    helperGap: 4,   // input → helper text
+    leadingPl: 12, leadingPr: 8, leadingPy: 8,
+    chevronSize: 16,
+    counterPadding: '2px 8px',
+    counterRadius: 8,
+    counterFontSize: 14, counterLineHeight: 20,
+    skeletonLabelH: 20, skeletonInputH: 40,
+  },
+  lg: {
+    inputHeight: 48,
+    labelFontSize: 16, labelLineHeight: 24,
+    inputFontSize: 16, inputLineHeight: 24,
+    helperFontSize: 14, helperLineHeight: 20,
+    paddingX: 16,
+    iconSize: 20,
+    labelIconSize: 16,
+    labelGap: 8,    // label row → input
+    helperGap: 6,   // input → helper text
+    leadingPl: 16, leadingPr: 8, leadingPy: 12,
+    chevronSize: 16,
+    counterPadding: '2px 8px',
+    counterRadius: 8,
+    counterFontSize: 14, counterLineHeight: 20,
+    skeletonLabelH: 24, skeletonInputH: 48,
+  },
+} as const;
+
+// ─── State helpers ────────────────────────────────────────────────────────────
+
+const focusRingStyle = `0 0 0 2px ${interactive.focusRing}`;
 
 const getStateFlags = (state: InputFieldState | undefined) => {
   const s = state ?? 'Idle';
-  const isInvalid = s.includes('invalid');
-  const isHover = s.includes('hover');
-  const isActive = s === 'Active' || s === 'Keyboard focus';
+  const isInvalid  = s.includes('invalid');
+  const isHover    = s.includes('hover');
+  const isActive   = s === 'Active' || s === 'Keyboard focus' || s.endsWith('active');
   const isDisabled = s === 'Disable';
   const isSkeleton = s === 'Skeleton';
-  const isFilled = s.includes('Filled');
+  const isFilled   = s.includes('Filled');
   const isKeyboardFocus = s === 'Keyboard focus';
-
   return { s, isInvalid, isHover, isActive, isDisabled, isSkeleton, isFilled, isKeyboardFocus };
 };
+
+// ─── Trailing icon map → Lucide ───────────────────────────────────────────────
+
+const TRAILING_ICON_MAP = {
+  clear:    XCircle,
+  search:   Search,
+  password: Eye,
+} as const;
+
+// ─── Component ───────────────────────────────────────────────────────────────
 
 export const InputField = ({
   label,
@@ -133,314 +181,334 @@ export const InputField = ({
   unit,
   trailingIcon,
   trailingIcons,
+  trailingIconSeparator = false,
 }: InputFieldProps) => {
-  const { isInvalid, isHover, isActive, isDisabled, isSkeleton, isFilled, isKeyboardFocus } =
+  const { isInvalid, isHover, isActive, isDisabled, isSkeleton, isKeyboardFocus } =
     getStateFlags(state);
 
-  // Defaults tuned to Figma node `46-2501` (Idle) layout.
-  // Active state should match Figma node `51-3770`.
+  const t = sizeTokens[size];
+
+  // ── Colors — mapped to Semantic/Gray-Neutral tokens ─────────────────────
   const borderColor = isInvalid
-    ? '#D92D20'
+    ? interactive.invalidBorder             // status.error  #DB1439
     : isActive || isKeyboardFocus
-      ? '#5273A1'
+      ? interactive.activeBorder            // oePrimary.fgLow  #5273A1
       : isHover
-        ? '#3B82F6'
-        : '#CFD1D9';
-  const background = isDisabled ? '#F3F4F6' : '#FFFFFF';
-  const labelColor = isDisabled ? '#9A9DAD' : isInvalid ? '#D92D20' : '#6A6E83';
-  const placeholderColor = isDisabled ? '#9A9DAD' : '#9A9DAD';
-  const valueColor = isDisabled ? '#9A9DAD' : '#1B1D22';
+        ? interactive.hoverBorder           // #3B82F6
+        : grayNeutral.borderMidgray;        // #CFD1D9
 
-  // Figma node Idle uses a fixed input height of 32px.
-  const inputFontSize = 14;
-  const inputLineHeightPx = 20;
-  const inputPaddingY = 6; // px-6 in Figma
-  const inputPaddingX = 12; // spacing-12 in Figma
+  const background = isDisabled
+    ? grayNeutral.bgDisabled                // #F3F4F6
+    : isHover
+      ? grayNeutral.bgLightgray             // #F8F8F9
+      : grayNeutral.bgWhite;               // #FFFFFF
 
+  // Label text  →  fg/mid-on-white  (disabled → fg/low)
+  const labelColor = isDisabled ? grayNeutral.fgLow : grayNeutral.fgMid;
+
+  // Placeholder  →  fg/low-on-white  (same whether disabled or not)
+  const placeholderColor = grayNeutral.fgLow;                              // #9A9DAD
+
+  // Typed value  →  fg/high  (disabled → fg/low)
+  const valueColor = isDisabled ? grayNeutral.fgLow : grayNeutral.fgHigh; // #1B1D22
+
+  // ── Icon colors (Figma: Semantic/Gray-Neutral/fg/high for input icons) ───
+  // Input leading/trailing icons  →  fg/high  (#1B1D22)
+  const inputIconColor = isDisabled ? grayNeutral.fgLow : grayNeutral.fgHigh;
+  // Label info icon  →  fg/mid  (same as label text, #6A6E83)
+  const labelIconColor = isDisabled ? grayNeutral.fgLow : grayNeutral.fgMid;
+
+  const helperColor = isInvalid ? status.error : grayNeutral.fgMid;       // #6A6E83
+
+  // ── Skeleton ─────────────────────────────────────────────────────────────
   if (isSkeleton) {
     return (
-      <div style={{ width: 320 }}>
-        <div
-          style={{
-            height: 16,
-            background: '#EEF0F3',
-            borderRadius: 6,
-            marginBottom: 10,
-          }}
-        />
-        <div
-          style={{
-            height: 46,
-            background: '#EEF0F3',
-            border: '1px solid #EEF0F3',
-            borderRadius: 8,
-          }}
-        />
+      <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: t.labelGap }}>
+        <div style={{ height: t.skeletonLabelH, background: grayNeutral.bgSkeleton, borderRadius: 6 }} />
+        <div style={{ height: t.skeletonInputH, background: grayNeutral.bgSkeleton, border: `1px solid ${grayNeutral.bgSkeleton}`, borderRadius: 24 }} />
       </div>
     );
   }
 
+  // ── Leading icon resolve ──────────────────────────────────────────────────
+  // true → Circle (Figma default "Icon/circle"), component → custom, false → none
+  const LeadingIconComponent: React.ElementType | null =
+    leadingIcon === true
+      ? Circle
+      : leadingIcon && leadingIcon !== false
+        ? (leadingIcon as React.ElementType)
+        : null;
+
+  // ── Trailing icons ────────────────────────────────────────────────────────
+  const iconsToRender: InputFieldTrailingIcon[] =
+    trailingIcons?.length ? trailingIcons : trailingIcon ? [trailingIcon] : [];
+
+  // ── Text below input ──────────────────────────────────────────────────────
   const showText = isInvalid ? errorText : helperText;
 
-  // In the Figma node, the right icon is a small stroked icon inside a circle.
-  const iconsToRender = trailingIcons?.length ? trailingIcons : trailingIcon ? [trailingIcon] : [];
+  // ── Shared font style ─────────────────────────────────────────────────────
+  const baseFont: React.CSSProperties = { fontFamily: font, fontWeight: 500 };
 
   return (
-    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <div
-        style={{
-          display: 'flex',
-          gap: 4,
-          height: 16,
-          alignItems: 'center',
-          padding: '4px 0',
-          width: '100%',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flex: '1 0 0',
-            gap: 6,
-            height: '100%',
-            alignItems: 'center',
-            minWidth: 0,
-          }}
-        >
-          <div
-            style={{
-              fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-              fontSize: 12,
-              lineHeight: '18px',
-              fontWeight: 500,
-              color: labelColor,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {label}
-          </div>
-          {/* Small modifier icon circle shown in the Figma node label */}
-          <div
-            style={{
-              width: 12,
-              height: 12,
-              overflow: 'hidden',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flex: '0 0 auto',
-            }}
-          >
-            <img alt="" src={imgIconStroke} style={{ width: '100%', height: '100%' }} />
-          </div>
-        </div>
-        {labelRemark ? (
-          <span
-            style={{
-              fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-              fontSize: 12,
-              lineHeight: '18px',
-              fontWeight: 500,
-              color: labelColor,
-              whiteSpace: 'nowrap',
-              marginLeft: 4,
-            }}
-          >
-            {labelRemark}
-          </span>
-        ) : null}
-        {required ? (
-          <span style={{ color: '#D92D20', marginLeft: 4, fontWeight: 800 }}>*</span>
-        ) : null}
-      </div>
+    /*
+     * Outer wrapper — two-level gap structure matching Figma:
+     *   Level 1 (helperGap): separates [label + input block] from [helper text]
+     *   Level 2 (labelGap):  separates [label row] from [input box]
+     */
+    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: t.helperGap }}>
 
-      <div
-        style={{
-          background,
-          border: `1px solid ${borderColor}`,
-          height: 32,
-          width: '100%',
-          borderRadius: 100,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          padding: `${inputPaddingY}px ${inputPaddingX}px`,
-          overflow: 'clip',
-          boxShadow: isActive || isKeyboardFocus ? focusRing : 'none',
-          opacity: isDisabled ? 0.7 : 1,
-        }}
-      >
-        {/* Leading element (dropdown/prefix pill OR leading icon). */}
-        {leadingDropdownText ? (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '6px 10px',
-              borderRadius: 8,
-              background: '#FFFFFF',
-              border: '1px solid #EBECEF',
-              color: '#6A6E83',
-              fontSize: 12,
-              fontWeight: 700,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {leadingDropdownText}
-            <span style={{ fontSize: 10, color: '#6A6E83' }}>▼</span>
-          </div>
-        ) : leadingIcon ? (
-          <div
-            style={{
-              width: 16,
-              height: 16,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flex: '0 0 auto',
-            }}
-          >
-            <img alt="" src={imgIconStroke1} style={{ width: '100%', height: '100%' }} />
-          </div>
-        ) : null}
+      {/* ── Level 1: label + input block ────────────────────────────────── */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: t.labelGap, width: '100%' }}>
 
-        <div
-          style={{
-            flex: '1 0 0',
-            display: 'flex',
-            flexDirection: 'column',
-            height: 20,
-            justifyContent: 'center',
-            minWidth: 0,
-            overflow: 'hidden',
-          }}
-        >
-          {value ? (
-            <div
+        {/* Label row */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, width: '100%' }}>
+          {/* Left: label text + info icon */}
+          <div style={{ display: 'flex', flex: '1 0 0', alignItems: 'center', gap: t.labelIconSize === 12 ? 4 : 6, minWidth: 0 }}>
+            <span
               style={{
-                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-                fontSize: inputFontSize,
-                lineHeight: `${inputLineHeightPx}px`,
-                fontWeight: 500,
-                color: valueColor,
+                ...baseFont,
+                fontSize: t.labelFontSize,
+                lineHeight: `${t.labelLineHeight}px`,
+                color: labelColor,
+                whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
               }}
             >
-              {value}
-            </div>
-          ) : (
-            <div
+              {label}
+            </span>
+            {/* Info icon — fg/mid-on-white (same shade as label text) */}
+            <Info
+              size={t.labelIconSize}
+              color={labelIconColor}
+              strokeWidth={1.8}
+              style={{ flexShrink: 0 }}
+            />
+          </div>
+
+          {/* Right: remark or required marker */}
+          {labelRemark && (
+            <span
               style={{
-                fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-                fontSize: inputFontSize,
-                lineHeight: `${inputLineHeightPx}px`,
-                fontWeight: 500,
-                color: placeholderColor,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
+                ...baseFont,
+                fontSize: t.labelFontSize,
+                lineHeight: `${t.labelLineHeight}px`,
+                color: labelColor,
                 whiteSpace: 'nowrap',
+                flexShrink: 0,
               }}
             >
-              {placeholder}
-            </div>
+              {labelRemark}
+            </span>
+          )}
+          {required && (
+            <span style={{ color: status.error, fontWeight: 800, flexShrink: 0 }}>*</span>
           )}
         </div>
 
-        {counter ? (
-          <div
-            style={{
-              background: '#F8F8F9',
-              display: 'flex',
-              gap: 2,
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '4px 12px',
-              borderRadius: 4,
-              fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-              fontSize: 12,
-              lineHeight: '18px',
-              fontWeight: 500,
-              whiteSpace: 'nowrap',
-              flex: '0 0 auto',
-              opacity: isDisabled ? 0.7 : 1,
-            }}
-          >
-            <span style={{ color: '#1B1D22' }}>{counter.value}</span>
-            <span style={{ color: '#6A6E83' }}>/ {counter.max}</span>
-          </div>
-        ) : null}
-
-        {unit ? (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              height: 28,
-              maxWidth: 64,
-              flex: '0 0 auto',
-              fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-              fontSize: 14,
-              lineHeight: '20px',
-              fontWeight: 500,
-              color: '#1B1D22',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-            }}
-          >
-            {unit}
-          </div>
-        ) : null}
-
-        {/* Trailing icons: Figma "full variant" uses 2 icons. */}
-        {iconsToRender.length ? (
-          <div
-            style={{
-              display: 'flex',
-              gap: 8,
-              alignItems: 'center',
-              flex: '0 0 auto',
-            }}
-          >
-            {iconsToRender.map((ic, idx) => (
-              <div
-                key={`${ic}-${idx}`}
+        {/* Input box */}
+        <div
+          style={{
+            background,
+            border: `1px solid ${borderColor}`,
+            height: t.inputHeight,
+            width: '100%',
+            borderRadius: 24,
+            display: 'flex',
+            alignItems: leadingDropdownText ? 'stretch' : 'center',
+            ...(leadingDropdownText ? {} : { gap: 8, padding: `0 ${t.paddingX}px` }),
+            overflow: 'hidden',
+            boxShadow: isActive || isKeyboardFocus ? focusRingStyle : 'none',
+            opacity: isDisabled ? 0.7 : 1,
+            boxSizing: 'border-box',
+          }}
+        >
+          {/* Leading: dropdown prefix OR icon */}
+          {leadingDropdownText ? (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 4,
+                background: grayNeutral.bgWhite,
+                padding: `${t.leadingPy}px ${t.leadingPr}px ${t.leadingPy}px ${t.leadingPl}px`,
+                flexShrink: 0,
+              }}
+            >
+              <span
                 style={{
-                  width: 16,
-                  height: 16,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  ...baseFont,
+                  fontSize: t.inputFontSize,
+                  lineHeight: `${t.inputLineHeight}px`,
+                  color: grayNeutral.fgHigh,
+                  whiteSpace: 'nowrap',
                 }}
               >
-                <img alt="" src={imgIconStroke1} style={{ width: '100%', height: '100%' }} />
+                {leadingDropdownText}
+              </span>
+              <svg width={t.chevronSize} height={t.chevronSize} viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke={grayNeutral.fgHigh} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          ) : LeadingIconComponent ? (
+            /* Leading icon in input → fg/high (#1B1D22) per Figma */
+            <LeadingIconComponent
+              size={t.iconSize}
+              color={inputIconColor}
+              strokeWidth={1.6}
+              style={{ flexShrink: 0 }}
+            />
+          ) : null}
+
+          {/* Text + accessories area */}
+          <div
+            style={{
+              flex: '1 0 0',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              height: '100%',
+              minWidth: 0,
+              ...(leadingDropdownText
+                ? { borderLeft: `1px solid ${grayNeutral.borderLight}`, padding: `0 12px` }
+                : {}),
+            }}
+          >
+            {/* Placeholder / Value text */}
+            <div
+              style={{
+                flex: '1 0 0',
+                overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <span
+                style={{
+                  ...baseFont,
+                  fontSize: t.inputFontSize,
+                  lineHeight: `${t.inputLineHeight}px`,
+                  color: value ? valueColor : placeholderColor,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                  display: 'block',
+                  width: '100%',
+                }}
+              >
+                {value || placeholder}
+              </span>
+            </div>
+
+            {/* Counter pill */}
+            {counter && (
+              <div
+                style={{
+                  background: grayNeutral.bgLightgray,
+                  display: 'flex',
+                  gap: 2,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: t.counterPadding,
+                  borderRadius: t.counterRadius,
+                  flexShrink: 0,
+                  opacity: isDisabled ? 0.7 : 1,
+                }}
+              >
+                <span
+                  style={{
+                    ...baseFont,
+                    fontSize: t.counterFontSize,
+                    lineHeight: `${t.counterLineHeight}px`,
+                    color: grayNeutral.fgHigh,
+                  }}
+                >
+                  {counter.value}
+                </span>
+                <span
+                  style={{
+                    ...baseFont,
+                    fontSize: t.counterFontSize,
+                    lineHeight: `${t.counterLineHeight}px`,
+                    color: grayNeutral.fgMid,
+                  }}
+                >
+                  / {counter.max}
+                </span>
               </div>
-            ))}
+            )}
+
+            {/* Unit text */}
+            {unit && (
+              <span
+                style={{
+                  ...baseFont,
+                  fontSize: t.inputFontSize,
+                  lineHeight: `${t.inputLineHeight}px`,
+                  color: grayNeutral.fgHigh,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                  maxWidth: 64,
+                  overflow: 'hidden',
+                }}
+              >
+                {unit}
+              </span>
+            )}
+
+            {/* Trailing icons */}
+            {iconsToRender.length > 0 && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                {iconsToRender.map((ic, idx) => {
+                  const TrailingIcon = TRAILING_ICON_MAP[ic];
+                  return (
+                    <React.Fragment key={`${ic}-${idx}`}>
+                      {trailingIconSeparator && idx > 0 && (
+                        <div
+                          style={{
+                            width: 1,
+                            height: t.iconSize,
+                            background: grayNeutral.gray300,
+                            flexShrink: 0,
+                            alignSelf: 'center',
+                          }}
+                        />
+                      )}
+                      {/* Trailing icon → fg/high (#1B1D22) per Figma */}
+                      <TrailingIcon
+                        size={t.iconSize}
+                        color={inputIconColor}
+                        strokeWidth={1.6}
+                        style={{ flexShrink: 0 }}
+                      />
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        ) : null}
+        </div>
       </div>
 
-      {showText ? (
+      {/* ── Level 1: helper / error text ────────────────────────────────── */}
+      {/*
+       * No extra margin here — the outer helperGap (4px sm / 4px md / 6px lg)
+       * from the flex container already provides the correct spacing from Figma.
+       */}
+      {showText && (
         <p
           style={{
-            fontFamily: `'Sarabun', system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-            margin: '4px 0 0',
-            fontSize: 12,
-            lineHeight: '18px',
-            color: '#6A6E83',
-            fontWeight: 500,
+            ...baseFont,
+            margin: 0,
+            fontSize: t.helperFontSize,
+            lineHeight: `${t.helperLineHeight}px`,
+            color: helperColor,
             width: '100%',
           }}
         >
           {showText}
         </p>
-      ) : null}
+      )}
     </div>
   );
 };
-

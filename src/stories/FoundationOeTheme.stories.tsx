@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Description, Stories, Title } from '@storybook/addon-docs/blocks';
+import { Description, Stories } from '@storybook/addon-docs/blocks';
 
 import { FoundationColor } from './FoundationColor';
 
@@ -15,7 +15,7 @@ const meta = {
       },
       page: () => (
         <>
-          <Title />
+          <div style={{ fontSize: 32, fontWeight: 800, color: '#1B1D22', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif', lineHeight: 1.3, margin: '20px 0 8px' }}>OE Theme</div>
           <Description />
           <div
             style={{
@@ -91,6 +91,156 @@ const meta = {
               ))}
             </div>
           </div>
+          {/* ── TOKEN TABLE ── */}
+          <div
+            style={{
+              fontSize: 12,
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              color: '#6a6e83',
+              textTransform: 'uppercase',
+              margin: '32px 0 12px',
+            }}
+          >
+            Design Tokens
+          </div>
+          <div style={{ overflowX: 'auto', marginBottom: 40 }}>
+            <table
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+                background: '#ffffff',
+                border: '1px solid #ebecef',
+                borderRadius: 12,
+                overflow: 'hidden',
+              }}
+            >
+              <thead>
+                <tr>
+                  {['TOKEN NAME', 'SWATCH', 'HEX VALUE', 'USAGE / NOTE'].map((h) => (
+                    <th
+                      key={h}
+                      style={{
+                        textAlign: 'left',
+                        padding: '12px 16px',
+                        borderBottom: '1px solid #ebecef',
+                        color: '#6a6e83',
+                        fontSize: 11,
+                        fontWeight: 800,
+                        letterSpacing: '0.06em',
+                        whiteSpace: 'nowrap',
+                        background: '#fbfbfd',
+                      }}
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {oeThemeScale.map((item, idx) => (
+                  <tr key={item.step} style={{ background: idx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                    {/* TOKEN NAME */}
+                    <td
+                      style={{
+                        padding: '12px 16px',
+                        borderBottom: '1px solid #f0f1f4',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            padding: '4px 10px',
+                            borderRadius: 8,
+                            border: '1px solid #eef2ff',
+                            background: '#f8fafc',
+                            color: '#374151',
+                            fontWeight: 700,
+                            fontSize: 12,
+                            fontFamily: `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace`,
+                          }}
+                        >
+                          Foundation.OE Theme.{item.step}
+                        </span>
+                        {item.isMainColor && (
+                          <span
+                            style={{
+                              background: '#e5eaf1',
+                              color: '#3a5274',
+                              border: '1px solid #c6d2e3',
+                              borderRadius: 6,
+                              padding: '2px 8px',
+                              fontSize: 11,
+                              fontWeight: 700,
+                            }}
+                          >
+                            ★ Main
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    {/* SWATCH */}
+                    <td
+                      style={{
+                        padding: '12px 16px',
+                        borderBottom: '1px solid #f0f1f4',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 48,
+                          height: 28,
+                          borderRadius: 6,
+                          background: item.value,
+                          border: '1px solid rgba(0,0,0,0.08)',
+                          display: 'inline-block',
+                        }}
+                      />
+                    </td>
+                    {/* HEX VALUE */}
+                    <td
+                      style={{
+                        padding: '12px 16px',
+                        borderBottom: '1px solid #f0f1f4',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace`,
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: '#111827',
+                          background: '#f3f4f6',
+                          padding: '2px 8px',
+                          borderRadius: 4,
+                        }}
+                      >
+                        {item.value.toUpperCase()}
+                      </span>
+                    </td>
+                    {/* USAGE / NOTE */}
+                    <td
+                      style={{
+                        padding: '12px 16px',
+                        borderBottom: '1px solid #f0f1f4',
+                        fontSize: 13,
+                        color: '#6a6e83',
+                      }}
+                    >
+                      {item.note}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <Stories title="List of color code" />
         </>
       ),
