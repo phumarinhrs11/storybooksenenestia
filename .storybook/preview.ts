@@ -12,6 +12,7 @@ const preview: Preview = {
           'Foundation',
           ['*', 'Color', ['Semantic Color', '*'], 'Typography'],
           'Forms and Input',
+          ['Input Field', 'Text Area', 'Checkbox', 'Time Picker', '*'],
           'Example',
         ],
       },

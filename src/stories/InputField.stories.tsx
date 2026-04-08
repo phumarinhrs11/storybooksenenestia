@@ -290,6 +290,239 @@ const DesignTokensTable = () => (
   </div>
 );
 
+// ─── Anatomy Diagram ──────────────────────────────────────────────────────────
+
+const BADGE_COLOR = '#E63559';
+
+const ANATOMY_PARTS = [
+  { letter: 'A', name: 'Label',               desc: 'ข้อความบอกว่า field นี้รับข้อมูลอะไร' },
+  { letter: 'B', name: 'Label Remark',         desc: '"(optional)" หรือข้อความเสริมข้าง label เพื่อบอกว่ากรอกหรือไม่บังคับ' },
+  { letter: 'C', name: 'Leading Icon',         desc: 'Icon ประกอบด้านซ้ายภายใน input เช่น search, user icon' },
+  { letter: 'D', name: 'Placeholder / Value',  desc: 'Hint text ตอนยังไม่มีค่า หรือ ค่าที่ผู้ใช้พิมพ์' },
+  { letter: 'E', name: 'Counter',              desc: 'Pill แสดงจำนวนตัวอักษรและจำนวนสูงสุด เช่น "0 / 20"' },
+  { letter: 'F', name: 'Unit',                 desc: 'ข้อความหน่วยภายใน input เช่น "กก.", "Unit", "%"' },
+  { letter: 'G', name: 'Trailing Icon',        desc: 'Clear (×), password toggle, หรือ action icon ด้านขวา รองรับ separator และ 1–2 icons' },
+  { letter: 'H', name: 'Helper / Error Text',  desc: 'ข้อความช่วยเหลือใต้ input หรือ error message เมื่อสถานะ invalid' },
+];
+
+// SVG anatomy:
+//  • A, B, C, H badges on LEFT column  — horizontal/angled lines to left-side parts
+//  • D, E, F, G badges float ABOVE the component at each element's x  — vertical drop lines
+//    This guarantees zero line crossings.
+const AnatomyDiagram = () => {
+  // ── SVG coordinate system ────────────────────────────────────────────────
+  // SVG renders at width=100% (fills page). viewBox=700 wide.
+  // InputField = 320px (exact Figma node 235-1462 width), centered: FO_X=190, 190+320/2=350=700/2
+  const SVG_W = 700;
+  const SVG_H = 192;
+
+  // InputField mockup — 320px (Figma), centered in 700px viewBox
+  const FO_X = 190;
+  const FO_Y = 72;   // room for top badges at y=22
+  const FO_W = 320;  // exact Figma width
+  const FO_H = 84;
+
+  // Key y-centers (SVG coords)
+  const LABEL_Y   = FO_Y + 9;
+  const INPUT_TOP = FO_Y + 18 + 4;
+  const INPUT_Y   = FO_Y + 18 + 4 + 16;
+  const INPUT_BOT = FO_Y + 18 + 4 + 32;
+  const HELPER_Y  = FO_Y + 18 + 4 + 32 + 6 + 9;
+
+  // Key x-positions — FO_X=190, FO_W=320
+  // Inner padding=12 each side. Right-side elements from right inward:
+  //   right-pad=12, trailing=16, gap=4, sep=1, gap=4, unit=28, gap=4, counter=45, gap=4
+  const R_INNER       = FO_X + FO_W - 12;                         // 498
+  const X_TRAIL       = R_INNER - 8;                               // 490 trailing icon center
+  const X_UNIT        = R_INNER - 16 - 4 - 1 - 4 - 14;           // 459 unit center
+  const X_COUNT       = R_INNER - 16 - 4 - 1 - 4 - 28 - 4 - 22; // 419 counter center
+  const X_ICON        = FO_X + 12 + 8;                            // 210 leading icon center
+  // Placeholder: left=FO_X+12+16+4=222, right≈419-4=415, center≈319
+  const X_PLACEHOLDER = FO_X + 129;                               // 319 placeholder center
+  const X_LABEL       = FO_X;                                     // 190 label left edge
+  const X_REMARK      = FO_X + 58;                                // 248 remark center
+
+  // Badge geometry
+  const R  = 12;
+  const LX = 24;  // left badge column x
+  const TOP_Y = 22; // y-center of top row badges (D, E, F, G)
+
+  // ── Left badge y positions ──────────────────────────────────────────────
+  // Min center-to-center = 2R+2 = 26px to avoid overlap.
+  const A_Y = LABEL_Y;       // 81  — aligned with label row
+  const B_Y = A_Y - 27;      // 54  — above label (angled line down-right to remark)
+  const C_Y = INPUT_Y;       // 110 — aligned with input center
+  const H_Y = HELPER_Y;      // 141 — aligned with helper row
+
+  const LINE = { stroke: BADGE_COLOR, strokeWidth: 1.5, strokeDasharray: '4 3' } as const;
+  const DOT  = { r: 3, fill: BADGE_COLOR } as const;
+  const BTXT = {
+    textAnchor: 'middle' as const,
+    dominantBaseline: 'central' as const,
+    fill: '#fff',
+    fontSize: 10,
+    fontWeight: 800,
+    fontFamily: 'system-ui, sans-serif',
+  };
+
+  return (
+    <div style={{ margin: '0 0 48px' }}>
+
+      {/* ── SVG Diagram ───────────────────────────────────────────────────── */}
+      <svg width="100%" viewBox={`0 0 ${SVG_W} ${SVG_H}`} style={{ display: 'block' }}>
+
+        {/* Canvas background */}
+        <rect x={0} y={0} width={SVG_W} height={SVG_H} rx={16} fill="#F4F5F7" />
+
+        {/* ── InputField mockup rendered first so lines/badges draw on top ── */}
+        <foreignObject x={FO_X} y={FO_Y} width={FO_W} height={FO_H}>
+          <div style={{ fontFamily: 'Sarabun, sans-serif', width: FO_W, boxSizing: 'border-box' }}>
+
+            {/* Label row */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
+              <span style={{ fontSize: 12, fontWeight: 500, lineHeight: '18px', color: '#6A6E83' }}>Label</span>
+              <span style={{ fontSize: 12, fontWeight: 400, lineHeight: '18px', color: '#9A9DAD' }}>(optional)</span>
+            </div>
+
+            {/* Input container (sm — 32px height) */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              height: 32,
+              border: '1px solid #CFD1D9',
+              borderRadius: 24,
+              background: '#FFFFFF',
+              padding: '0 12px',
+              gap: 4,
+              boxSizing: 'border-box',
+            }}>
+              {/* Leading icon (search) */}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+                <circle cx="7" cy="7" r="4" stroke="#9A9DAD" strokeWidth="1.5" />
+                <path d="M10.5 10.5L13 13" stroke="#9A9DAD" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              {/* Placeholder */}
+              <span style={{ flex: 1, fontSize: 14, fontWeight: 500, lineHeight: '20px', color: '#9A9DAD', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                Placeholder
+              </span>
+              {/* Counter pill */}
+              <div style={{
+                background: '#F8F8F9', border: '1px solid #EBECEF', borderRadius: 4,
+                padding: '0 5px', fontSize: 12, fontWeight: 500, lineHeight: '20px',
+                color: '#6A6E83', whiteSpace: 'nowrap', flexShrink: 0,
+              }}>0 / 20</div>
+              {/* Unit */}
+              <span style={{ fontSize: 12, fontWeight: 500, lineHeight: '20px', color: '#6A6E83', whiteSpace: 'nowrap', flexShrink: 0 }}>Unit</span>
+              {/* Trailing separator */}
+              <div style={{ width: 1, height: 16, background: '#D0D5DD', flexShrink: 0 }} />
+              {/* Trailing icon (×) */}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+                <path d="M4 4l8 8M12 4l-8 8" stroke="#9A9DAD" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            {/* Helper text */}
+            <div style={{ marginTop: 6, fontSize: 12, fontWeight: 500, lineHeight: '18px', color: '#6A6E83' }}>
+              This is a hint text to help user.
+            </div>
+          </div>
+        </foreignObject>
+
+        {/* ── LEFT callout lines (drawn on top of mockup) ── */}
+
+        {/* B → remark "(optional)" in label row — angled down-right */}
+        <line x1={LX + R} y1={B_Y} x2={X_REMARK} y2={LABEL_Y} {...LINE} />
+        <circle cx={X_REMARK} cy={LABEL_Y} {...DOT} />
+
+        {/* A → label left edge — horizontal */}
+        <line x1={LX + R} y1={A_Y} x2={X_LABEL} y2={LABEL_Y} {...LINE} />
+        <circle cx={X_LABEL} cy={LABEL_Y} {...DOT} />
+
+        {/* C → leading icon center — horizontal */}
+        <line x1={LX + R} y1={C_Y} x2={X_ICON} y2={INPUT_Y} {...LINE} />
+        <circle cx={X_ICON} cy={INPUT_Y} {...DOT} />
+
+        {/* H → helper text left edge — horizontal */}
+        <line x1={LX + R} y1={H_Y} x2={X_LABEL} y2={HELPER_Y} {...LINE} />
+        <circle cx={X_LABEL} cy={HELPER_Y} {...DOT} />
+
+        {/* ── TOP drop lines — each badge floats above its element, line drops straight down ── */}
+
+        {/* D → placeholder center — vertical drop to INPUT_TOP */}
+        <line x1={X_PLACEHOLDER} y1={TOP_Y + R} x2={X_PLACEHOLDER} y2={INPUT_TOP} {...LINE} />
+        <circle cx={X_PLACEHOLDER} cy={INPUT_TOP} {...DOT} />
+
+        {/* E → counter pill — vertical drop to INPUT_TOP */}
+        <line x1={X_COUNT} y1={TOP_Y + R} x2={X_COUNT} y2={INPUT_TOP} {...LINE} />
+        <circle cx={X_COUNT} cy={INPUT_TOP} {...DOT} />
+
+        {/* F → unit text — vertical drop to INPUT_TOP */}
+        <line x1={X_UNIT} y1={TOP_Y + R} x2={X_UNIT} y2={INPUT_TOP} {...LINE} />
+        <circle cx={X_UNIT} cy={INPUT_TOP} {...DOT} />
+
+        {/* G → trailing icon — vertical drop to INPUT_TOP */}
+        <line x1={X_TRAIL} y1={TOP_Y + R} x2={X_TRAIL} y2={INPUT_TOP} {...LINE} />
+        <circle cx={X_TRAIL} cy={INPUT_TOP} {...DOT} />
+
+        {/* ── LEFT badges (column x=24) ── */}
+        <circle cx={LX} cy={B_Y} r={R} fill={BADGE_COLOR} />
+        <text x={LX} y={B_Y} {...BTXT}>B</text>
+
+        <circle cx={LX} cy={A_Y} r={R} fill={BADGE_COLOR} />
+        <text x={LX} y={A_Y} {...BTXT}>A</text>
+
+        <circle cx={LX} cy={C_Y} r={R} fill={BADGE_COLOR} />
+        <text x={LX} y={C_Y} {...BTXT}>C</text>
+
+        <circle cx={LX} cy={H_Y} r={R} fill={BADGE_COLOR} />
+        <text x={LX} y={H_Y} {...BTXT}>H</text>
+
+        {/* ── TOP badges — each at element's x, all at y=TOP_Y ── */}
+        <circle cx={X_PLACEHOLDER} cy={TOP_Y} r={R} fill={BADGE_COLOR} />
+        <text x={X_PLACEHOLDER} y={TOP_Y} {...BTXT}>D</text>
+
+        <circle cx={X_COUNT} cy={TOP_Y} r={R} fill={BADGE_COLOR} />
+        <text x={X_COUNT} y={TOP_Y} {...BTXT}>E</text>
+
+        <circle cx={X_UNIT} cy={TOP_Y} r={R} fill={BADGE_COLOR} />
+        <text x={X_UNIT} y={TOP_Y} {...BTXT}>F</text>
+
+        <circle cx={X_TRAIL} cy={TOP_Y} r={R} fill={BADGE_COLOR} />
+        <text x={X_TRAIL} y={TOP_Y} {...BTXT}>G</text>
+
+      </svg>
+
+      {/* ── Legend grid ───────────────────────────────────────────────────── */}
+      <div style={{ marginTop: 20, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 10 }}>
+        {ANATOMY_PARTS.map((p) => (
+          <div key={p.letter} style={{
+            display: 'flex', alignItems: 'flex-start', gap: 10,
+            background: '#ffffff', border: '1px solid #EBECEF', borderRadius: 10, padding: '10px 14px',
+          }}>
+            <div style={{
+              width: 22, height: 22, borderRadius: '50%', background: BADGE_COLOR,
+              color: '#fff', fontFamily: 'system-ui, sans-serif', fontSize: 11, fontWeight: 800,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              flexShrink: 0, marginTop: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.18)',
+            }}>
+              {p.letter}
+            </div>
+            <div>
+              <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: 13, fontWeight: 700, color: '#1b1d22', marginBottom: 2 }}>
+                {p.name}
+              </div>
+              <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: 12, color: '#6a6e83', lineHeight: '18px' }}>
+                {p.desc}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+};
+
 const PropertiesTable = () => (
   <div style={{ overflowX: 'auto', margin: '0 0 40px' }}>
     <table
@@ -418,6 +651,33 @@ const meta = {
         <>
           <Title />
           <Description />
+
+          {/* ── Anatomy Diagram section ── */}
+          <h2
+            style={{
+              fontSize: 20,
+              fontWeight: 700,
+              color: '#1b1d22',
+              margin: '48px 0 8px',
+              fontFamily: 'system-ui, sans-serif',
+              paddingBottom: 12,
+              borderBottom: '1px solid #ebecef',
+            }}
+          >
+            Anatomy
+          </h2>
+          <p
+            style={{
+              fontSize: 14,
+              color: '#6a6e83',
+              margin: '0 0 20px',
+              fontFamily: 'system-ui, sans-serif',
+              lineHeight: '22px',
+            }}
+          >
+            แต่ละส่วนของ <code style={{ fontFamily: 'monospace', fontSize: 13, background: '#f5f4fb', color: '#802ceb', padding: '1px 6px', borderRadius: 4 }}>InputField</code> — badge <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><span style={{ width: 16, height: 16, borderRadius: '50%', background: '#E63559', display: 'inline-block', verticalAlign: 'middle' }} /></span> ชี้แต่ละ element พร้อมคำอธิบายด้านล่าง
+          </p>
+          <AnatomyDiagram />
 
           {/* ── Properties Table section ── */}
           <h2

@@ -28,11 +28,15 @@ export const grayNeutral = {
   borderMidgray: '#CFD1D9',
   /** Semantic/Gray-Neutral/border/light — dividers, card borders */
   borderLight: '#EBECEF',
+  /** Disabled border (checkbox, input) */
+  borderDisabled: '#E5EAF1',
 
   /** Gray/300 — icon separators */
   gray300: '#D0D5DD',
   /** Skeleton loading shimmer */
   bgSkeleton: '#EEF0F3',
+  /** Strong disabled background (checkbox) */
+  bgDisabledStrong: '#EBECEF',
 } as const;
 
 // ─── Status ───────────────────────────────────────────────────────────────────
@@ -63,11 +67,17 @@ export const ciPrimary = {
 export const oePrimary = {
   fgLow:       '#5273A1',
   fgHigh:      '#3A5274',
+  bgLowest:    '#EFF2F6',  // selected item background in pickers
   bgLow:       '#6E90BF',
   bgMid:       '#5273A1',
   bgHigh:      '#3A5274',
+  borderLowest:'#C6D2E3',  // focused item border
   borderLow:   '#9CB3D2',
   borderMid:   '#5273A1',
+  /** Primary/300 — supporting/helper text on blue-tinted UI */
+  p300:        '#809BBF',
+  /** Indigo/300 — "Set to now" link color */
+  linkBlue:    '#3C5BD5',
 } as const;
 
 // ─── Interactive states ───────────────────────────────────────────────────────
